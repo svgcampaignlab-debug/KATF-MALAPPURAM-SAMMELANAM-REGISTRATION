@@ -225,7 +225,7 @@ button,input,select{font:inherit}
           <label for="ph">ഫോൺ നമ്പർ</label>
           <div class="in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
           <input id="ph" name="ph" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10 അക്ക നമ്പർ"></div>
-          <div class="err">ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക</div>
+          <div class="err" id="ePh">ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക</div>
         </div>
         <button class="go" id="go" type="submit">രജിസ്റ്റർ ചെയ്യുക</button>
         <p class="note" id="note">രജിസ്ട്രേഷൻ 20-ാം തീയതിയിലെ സമ്മേളനത്തിനുള്ളതാണ്</p>
@@ -299,7 +299,7 @@ td.pn{font-family:Poppins,sans-serif;font-size:14px;white-space:nowrap}
 <script>
 {
 /* ====== Google Apps Script Web App URL (ends with /exec) ====== */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDDzwbu2xL3qqAgg58RpSC_EkZxxRgKrr-wS5r4-iZdLR8gHMn7GrXVPiJjaRbDTid/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzC8GWmNZ440w6dmiWE-pOc6zhLhhfeJj_LWgS2zK-KieNrEPJ4GUtzS0NgpOlUQ2Ax/exec";
 /* ============================================================= */
 
 const SUBS=["AREEKODE","EDAPPAL","KIZHISSERI","KONDOTTY","KUTTIPPURAM","MALAPPURAM","MANKADA","MANJERI","MELATTUR","NILAMBUR","PARAPPANANGADI","PERINTHALMANNA","PONNANI","TANUR","TIRUR","VENGARA","WANDOOR"];
@@ -346,7 +346,7 @@ $("frm").addEventListener("submit",async ev=>{
   if(n.replace(/[^A-Z]/g,"").length<2){$("fNm").classList.add("bad");ok=false}
   if(c.replace(/[^A-Z0-9]/g,"").length<2){$("fSc").classList.add("bad");ok=false}
   if(!s){$("fSb").classList.add("bad");ok=false}
-  if(!/^[6-9]\d{9}$/.test(p)){$("fPh").classList.add("bad");ok=false}
+  if(!/^[6-9]\d{9}$/.test(p)){$("ePh").textContent="ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക";$("fPh").classList.add("bad");ok=false}
   if(!ok)return;
   if(!READY){toast("സെർവർ ലിങ്ക് (SCRIPT_URL) ഇതുവരെ ചേർത്തിട്ടില്ല");return}
   const b=$("go");b.disabled=true;b.textContent="സമർപ്പിക്കുന്നു…";
@@ -356,6 +356,7 @@ $("frm").addEventListener("submit",async ev=>{
       $("who").innerHTML=`<b>${esc(n)}</b><br>${esc(c)}<br>${esc(s)} · ${esc(p)}`;
       view("done");confetti();$("form").scrollIntoView({behavior:"smooth"});$("frm").reset();
     }else if(r.error==="closed"){isOpen=false;view("closed")}
+    else if(r.error==="duplicate"){$("ePh").textContent="ഈ മൊബൈൽ നമ്പറിൽ ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്. ഒരു നമ്പറിൽ ഒരു പ്രാവശ്യം മാത്രമേ രജിസ്റ്റർ ചെയ്യാനാകൂ.";$("fPh").classList.add("bad");ph.focus();toast("ഈ നമ്പർ ഇതിനകം രജിസ്റ്റർ ചെയ്തതാണ്")}
     else toast("വിവരങ്ങൾ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക");
   }catch(e){toast("രജിസ്ട്രേഷൻ സേവ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.")}
   b.disabled=false;b.textContent="രജിസ്റ്റർ ചെയ്യുക";
