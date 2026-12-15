@@ -109,7 +109,7 @@ button,input,select{font:inherit}
     <h1 style="margin:0"><span class="katf k">KATF</span><span class="dist">മലപ്പുറം ജില്ലാ</span><span class="conf">സമ്മേളനം</span></h1>
     <div class="reg">രജിസ്ട്രേഷൻ</div>
     <div class="when"><span>2026 ഡിസംബർ</span><span class="d">20</span><span class="p">അരീക്കോട്</span></div>
-    <a class="cta" href="#form">ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യൂ ↓</a>
+    <a class="cta" href="#form">ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യൂ ↓</a><button class="cta2" id="openPoster" type="button">ക്യാമ്പയിൻ പോസ്റ്റർ</button>
   </div>
 
 <style>
@@ -242,7 +242,7 @@ button,input,select{font:inherit}
       <p>ഇരുപതാം തീയതി നിങ്ങൾക്ക്</p>
       <div class="wel">അരീക്കോട്ടേക്ക് സ്വാഗതം</div>
       <div class="who" id="who"></div>
-      <button class="ghost" id="again" type="button">മറ്റൊരാളെ രജിസ്റ്റർ ചെയ്യുക</button>
+      <button class="pbtn gold" id="posterAgain" type="button" style="margin-top:18px">ക്യാമ്പയിൻ പോസ്റ്റർ തയ്യാറാക്കുക</button><br><button class="ghost" id="again" type="button">മറ്റൊരാളെ രജിസ്റ്റർ ചെയ്യുക</button>
     </div>
   </div>
   <div class="foot"><img data-e src="data:image/gif;base64,R0lGODlhAQABAAAAACw="  alt=""><span class="k">KATF</span> മലപ്പുറം ജില്ലാ കമ്മിറ്റി</div>
@@ -288,6 +288,61 @@ td.pn{font-family:Poppins,sans-serif;font-size:14px;white-space:nowrap}
 .toast[hidden]{display:none}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid #eee}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
 </style>
+<style>
+.cta2{display:inline-block;margin:24px 0 0 10px;background:rgba(255,255,255,.1);border:2px solid var(--gold);color:var(--gold);font-weight:700;padding:10px 24px 7px;border-radius:99px;cursor:pointer;box-shadow:0 0 24px rgba(255,200,61,.25);animation:rise .8s 1.4s both;font-size:17px}
+.cta2:hover{background:rgba(255,200,61,.15)}
+.pov{position:fixed;inset:0;z-index:45;background:radial-gradient(120% 80% at 50% 0,#14237a,#050a26 70%);overflow:auto;padding:0 12px 40px}
+.pov[hidden]{display:none}
+.phd{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:14px 4px;background:linear-gradient(#0b1458 70%,transparent)}
+.phd h2{margin:0;font-size:clamp(20px,4vw,26px);line-height:1.2}
+.phd .x{background:rgba(255,255,255,.12);border:0;color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:24px}
+.look{max-width:460px;margin:6vh auto 0;text-align:center;background:rgba(10,18,70,.75);border:1px solid rgba(255,255,255,.15);border-radius:26px;padding:28px 22px}
+.look h3{margin:0 0 6px;font-size:24px;line-height:1.3}
+.look p{margin:0 0 18px;color:var(--soft);font-size:15px}
+.look input{width:100%;min-height:56px;border-radius:16px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font:600 20px Poppins,sans-serif;letter-spacing:.1em;text-align:center}
+.look input:focus{outline:none;border-color:var(--gold)}
+.look .msgp{color:#ff8fb1;min-height:1.6em;margin:8px 0 4px;font-size:15px}
+.pbtn{min-height:52px;border:0;border-radius:16px;padding:10px 22px 7px;font-weight:700;font-size:17px;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--blue),var(--pur),var(--mag));box-shadow:0 0 24px rgba(139,61,255,.45);display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.pbtn:disabled{opacity:.55;cursor:wait}
+.pbtn.gold{background:linear-gradient(180deg,#ffd75e,#ffb400);color:#2a1a00;box-shadow:0 0 24px rgba(255,200,61,.4)}
+.pbtn.line{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);box-shadow:none}
+.make{max-width:1100px;margin:8px auto 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:820px){.make{grid-template-columns:minmax(0,1fr)}}
+.pv{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 2px rgba(255,200,61,.5);max-width:540px;margin:0 auto;width:100%}
+.pv canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+.ctl{display:grid;gap:14px;background:rgba(10,18,70,.7);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:20px}
+.who2{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--soft)}
+.who2 b{display:block;color:#fff;font:700 19px Poppins,sans-serif}
+.up{position:relative}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.zm{display:grid;gap:4px}
+.zm label{font-weight:700;font-size:15px}
+.zm input{width:100%;accent-color:var(--gold);height:32px}
+.hint{font-size:13px;color:var(--soft);margin:0}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+</style>
+<div class="pov" id="pov" hidden role="dialog" aria-modal="true" aria-labelledby="povT">
+  <div class="phd"><h2 id="povT"><span class="k" style="color:var(--red)">KATF</span> ക്യാമ്പയിൻ പോസ്റ്റർ</h2><button class="x" id="povX" aria-label="അടയ്ക്കുക">×</button></div>
+  <div class="look" id="pLook">
+    <h3>രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ നൽകുക</h3>
+    <p>നിങ്ങൾ രജിസ്റ്റർ ചെയ്ത വിവരങ്ങൾ പോസ്റ്ററിലേക്ക് തനിയെ വരും</p>
+    <form id="lkF"><input id="lkPh" type="tel" inputmode="numeric" maxlength="10" placeholder="10 അക്ക നമ്പർ" autocomplete="tel-national">
+    <div class="msgp" id="lkMsg"></div>
+    <button class="pbtn" id="lkGo" type="submit">പോസ്റ്റർ തയ്യാറാക്കുക</button></form>
+  </div>
+  <div class="make" id="pMake" hidden>
+    <div class="pv"><canvas id="pc" width="1080" height="1350" aria-label="ക്യാമ്പയിൻ പോസ്റ്റർ പ്രിവ്യൂ"></canvas></div>
+    <div class="ctl">
+      <div class="who2" id="pWho"></div>
+      <div class="up"><button class="pbtn gold" type="button" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക</button><input id="pFile" type="file" accept="image/*" aria-label="ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക"></div>
+      <div class="zm"><label for="pZoom">ഫോട്ടോ വലുപ്പം</label><input id="pZoom" type="range" min="1" max="3" step="0.01" value="1"></div>
+      <p class="hint">ഫോട്ടോ ശരിയായ സ്ഥാനത്ത് വരാൻ പോസ്റ്ററിലെ ഫോട്ടോയിൽ തൊട്ട് നീക്കുക</p>
+      <button class="pbtn" id="pDl" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക</button>
+      <div class="row2"><button class="pbtn line" id="pShare" type="button">ഷെയർ ചെയ്യുക</button><button class="pbtn line" id="pOther" type="button">മറ്റൊരു നമ്പർ</button></div>
+    </div>
+  </div>
+</div>
+
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="admT">
   <div class="pan">
     <div class="ph"><h2 id="admT"><span class="k">KATF</span> അഡ്മിൻ പാനൽ</h2><button class="x" id="xBtn" aria-label="അടയ്ക്കുക">×</button></div>
@@ -299,14 +354,14 @@ td.pn{font-family:Poppins,sans-serif;font-size:14px;white-space:nowrap}
 <script>
 {
 /* ====== Google Apps Script Web App URL (ends with /exec) ====== */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzC8GWmNZ440w6dmiWE-pOc6zhLhhfeJj_LWgS2zK-KieNrEPJ4GUtzS0NgpOlUQ2Ax/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxCk-TyItF8eayFTc-KuXLiRd7DQPGNbVujbHUHoZWcKEvpAyRwnz2mDYOPkIE-V0QK/exec";
 /* ============================================================= */
 
 const SUBS=["AREEKODE","EDAPPAL","KIZHISSERI","KONDOTTY","KUTTIPPURAM","MALAPPURAM","MANKADA","MANJERI","MELATTUR","NILAMBUR","PARAPPANANGADI","PERINTHALMANNA","PONNANI","TANUR","TIRUR","VENGARA","WANDOOR"];
 const $=s=>document.getElementById(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const READY=/^https:\/\/script\.google\.com\/.+\/exec$/.test(SCRIPT_URL);
-let isOpen=true,rows=null,filt="",pass="";
+let lastReg=null,isOpen=true,rows=null,filt="",pass="";
 try{pass=sessionStorage.getItem("katfAdm")||""}catch(e){}
 
 $("sb").insertAdjacentHTML("beforeend",SUBS.map(e=>`<option value="${e}">${e}</option>`).join(""));
@@ -354,7 +409,7 @@ $("frm").addEventListener("submit",async ev=>{
     const r=await api({action:"register",name:n,school:c,sub:s,phone:p});
     if(r.ok){
       $("who").innerHTML=`<b>${esc(n)}</b><br>${esc(c)}<br>${esc(s)} · ${esc(p)}`;
-      view("done");confetti();$("form").scrollIntoView({behavior:"smooth"});$("frm").reset();
+      view("done");confetti();$("form").scrollIntoView({behavior:"smooth"});$("frm").reset();lastReg={name:n,sub:s};setTimeout(()=>openPoster(lastReg),1800);
     }else if(r.error==="closed"){isOpen=false;view("closed")}
     else if(r.error==="duplicate"){$("ePh").textContent="ഈ മൊബൈൽ നമ്പറിൽ ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്. ഒരു നമ്പറിൽ ഒരു പ്രാവശ്യം മാത്രമേ രജിസ്റ്റർ ചെയ്യാനാകൂ.";$("fPh").classList.add("bad");ph.focus();toast("ഈ നമ്പർ ഇതിനകം രജിസ്റ്റർ ചെയ്തതാണ്")}
     else toast("വിവരങ്ങൾ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക");
@@ -467,6 +522,188 @@ async function exportXls(btn){
   }catch(e){toast("Excel തയ്യാറാക്കാനായില്ല")}
   btn.disabled=false;
 }
+
+
+/* ================= campaign poster ================= */
+const PW=1080,PH=1350;
+const pc=$("pc"),g=pc.getContext("2d");
+const MLF='Manjari,"Noto Sans Malayalam",sans-serif',COF='"Cooper Black","Cooper Std Black","Cooper Std",Fraunces,Georgia,serif',POP='Poppins,Arial,sans-serif';
+const PST={name:"",sub:"",img:null,zoom:1,ox:0,oy:0};
+const FR={cx:826,cy:900,w:372,h:462,a:6*Math.PI/180};
+const embI=new Image();embI.src=$("embMain").src;
+let fontsReady=null;
+function loadFonts(){return fontsReady||(fontsReady=Promise.all([`700 80px Manjari`,`900 80px Fraunces`,`700 60px Poppins`,`600 40px Poppins`].map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>embI.decode?embI.decode().catch(()=>{}):0))}
+
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function glow(x,y,r,c){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)}
+function fit(txt,font,size,max){g.font=font.replace("$",size);let s=size;while(g.measureText(txt).width>max&&s>18){s-=2;g.font=font.replace("$",s)}return s}
+
+function background(){
+  let q=g.createLinearGradient(0,0,PW,PH);q.addColorStop(0,"#0b1660");q.addColorStop(.5,"#120b4a");q.addColorStop(1,"#2b0b52");g.fillStyle=q;g.fillRect(0,0,PW,PH);
+  glow(180,300,560,"rgba(40,90,255,.5)");glow(980,620,560,"rgba(139,61,255,.45)");glow(240,1250,520,"rgba(255,45,154,.35)");glow(980,120,360,"rgba(63,208,255,.25)");
+  g.save();g.globalAlpha=.06;g.fillStyle="#fff";
+  for(let i=-3;i<9;i++){g.beginPath();const x=i*190;g.moveTo(x,0);g.lineTo(x+70,0);g.lineTo(x+70-520,PH);g.lineTo(x-520,PH);g.fill()}
+  g.restore();
+  g.save();g.fillStyle="rgba(255,255,255,.55)";
+  for(let y=14;y<300;y+=24)for(let x=PW-14;x>PW-320;x-=24){const d=Math.hypot(PW-x,y)/330;const r=(1-d)*7;if(r>.6){g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
+  g.restore();
+  g.save();g.strokeStyle="rgba(255,200,61,.22)";g.lineWidth=2;for(let i=0;i<5;i++){g.beginPath();g.arc(-40,PH+40,260+i*46,-Math.PI/2,0);g.stroke()}g.restore();
+  const R=(s=>()=>(s=(s*9301+49297)%233280)/233280)(7);
+  g.fillStyle="#fff";for(let i=0;i<70;i++){const x=R()*PW,y=R()*PH,r=R()*1.8+.4;g.globalAlpha=.3+R()*.6;g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.globalAlpha=1;
+  g.save();g.translate(PW,PH);g.rotate(-.35);q=g.createLinearGradient(-700,0,0,0);q.addColorStop(0,"rgba(255,200,61,0)");q.addColorStop(1,"rgba(255,200,61,.35)");g.fillStyle=q;g.fillRect(-760,-40,760,26);g.fillStyle="rgba(63,208,255,.25)";g.fillRect(-620,-90,620,10);g.restore();
+}
+
+function header(){
+  g.save();g.shadowColor="rgba(63,208,255,.6)";g.shadowBlur=30;
+  const cx=128,cy=118,r=78;
+  let q=g.createLinearGradient(cx-r,cy-r,cx+r,cy+r);q.addColorStop(0,"#ffd75e");q.addColorStop(.5,"#ff2d9a");q.addColorStop(1,"#3fd0ff");
+  g.fillStyle=q;g.beginPath();g.arc(cx,cy,r+8,0,7);g.fill();g.restore();
+  g.save();g.beginPath();g.arc(cx,cy,r,0,7);g.clip();if(embI.complete&&embI.naturalWidth)g.drawImage(embI,cx-r,cy-r,r*2,r*2);else{g.fillStyle="#fff";g.fill()}g.restore();
+  g.save();g.translate(250,58);g.rotate(-.03);
+  g.beginPath();g.moveTo(0,8);for(let x=0;x<=440;x+=20)g.lineTo(x,(x/20)%2?0:10);g.lineTo(450,60);for(let x=440;x>=0;x-=20)g.lineTo(x,(x/20)%2?122:132);g.lineTo(-12,64);g.closePath();
+  q=g.createLinearGradient(0,0,450,0);q.addColorStop(0,"#d10f12");q.addColorStop(1,"#ff3d2a");g.fillStyle=q;g.shadowColor="rgba(255,42,31,.6)";g.shadowBlur=24;g.fill();g.shadowBlur=0;
+  g.fillStyle="#fff";g.textAlign="center";g.font=`700 44px ${MLF}`;g.fillText("പുതുയുഗം",222,58);g.fillText("പുത്തൻ പ്രതീക്ഷകൾ",222,110);
+  g.restore();
+}
+
+function flagCanvas(){
+  const w=300,h=196,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,92,h);x.fillStyle="#1d3fc4";x.fillRect(92,0,w-92,h/2);x.fillStyle="#1aa046";x.fillRect(92,h/2,w-92,h/2);
+  x.fillStyle="#fff";x.beginPath();x.arc(196,50,30,0,7);x.fill();x.fillStyle="#1d3fc4";x.beginPath();x.arc(207,43,26,0,7);x.fill();
+  x.fillStyle="#fff";x.font=`700 13px ${POP}`;x.textAlign="center";x.fillText("KAT",203,55);
+  x.fillStyle="#e8141a";x.font=`900 42px ${COF}`;["K","A","T","F"].forEach((L,i)=>x.fillText(L,46,44+i*46));
+  return c;
+}
+function flag(X,Y){
+  const f=flagCanvas();
+  let q=g.createLinearGradient(X-14,0,X,0);q.addColorStop(0,"#8a5a12");q.addColorStop(.5,"#f3cf6a");q.addColorStop(1,"#8a5a12");
+  g.fillStyle=q;g.fillRect(X-14,Y-14,12,300);g.fillStyle="#ffd75e";g.beginPath();g.arc(X-8,Y-16,11,0,7);g.fill();
+  g.save();g.shadowColor="rgba(0,0,0,.45)";g.shadowBlur=24;g.shadowOffsetY=12;
+  for(let i=0;i<f.width;i+=2){const k=i/f.width,ph=k*Math.PI*2.3-.5,dy=Math.sin(ph)*16*k;g.drawImage(f,i,0,2,f.height,X+i,Y+dy,2.6,f.height);}
+  g.restore();
+  for(let i=0;i<f.width;i+=2){const k=i/f.width,ph=k*Math.PI*2.3-.5,dy=Math.sin(ph)*16*k,s=Math.cos(ph);g.fillStyle=s>0?`rgba(255,255,255,${s*.16*k})`:`rgba(0,0,0,${-s*.24*k})`;g.fillRect(X+i,Y+dy,2.6,f.height)}
+}
+
+function titles(){
+  g.textAlign="left";
+  g.fillStyle="#b9c3ff";g.font=`700 31px ${MLF}`;g.fillText("കേരള അറബിക് ടീച്ചേഴ്സ് ഫെഡറേഷൻ",62,246);
+  g.save();g.font=`900 176px ${COF}`;g.lineJoin="round";
+  g.lineWidth=14;g.strokeStyle="#fff";g.shadowColor="rgba(255,60,40,.7)";g.shadowBlur=30;g.strokeText("KATF",56,402);g.shadowBlur=0;
+  let q=g.createLinearGradient(0,260,0,402);q.addColorStop(0,"#ff6a3d");q.addColorStop(.55,"#ff2a1f");q.addColorStop(1,"#b30a10");g.fillStyle=q;g.fillText("KATF",56,402);g.restore();
+  flag(690,240);
+  g.save();g.fillStyle="#fff";g.font=`700 68px ${MLF}`;g.shadowColor="rgba(63,208,255,.7)";g.shadowBlur=22;g.fillText("മലപ്പുറം ജില്ലാ",62,492);g.restore();
+  g.save();const s=fit("സമ്മേളനം",`700 $px ${MLF}`,138,600);
+  g.lineWidth=8;g.strokeStyle="rgba(255,255,255,.9)";g.lineJoin="round";g.strokeText("സമ്മേളനം",58,620);
+  let q2=g.createLinearGradient(58,0,700,0);q2.addColorStop(0,"#3fd0ff");q2.addColorStop(.45,"#8b3dff");q2.addColorStop(1,"#ff2d9a");g.fillStyle=q2;g.shadowColor="rgba(139,61,255,.6)";g.shadowBlur=26;g.fillText("സമ്മേളനം",58,620);g.restore();
+}
+
+function dateCard(){
+  g.save();g.translate(62,664);
+  rr(0,0,540,170,26);g.fillStyle="rgba(255,255,255,.08)";g.fill();g.lineWidth=2;g.strokeStyle="rgba(255,255,255,.3)";g.stroke();
+  rr(0,0,12,170,6);g.fillStyle="#ffc83d";g.fill();
+  g.fillStyle="#ffd75e";g.font=`700 40px ${MLF}`;g.textAlign="left";g.fillText("2026 ഡിസംബർ",38,66);const dx=Math.min(38+g.measureText("2026 ഡിസംബർ").width+58,416);
+  [["19","#ff2d9a","#c4169c"],["20","#ff5a3d","#d10f12"]].forEach(([n,a,b],i)=>{const x=dx+i*86,y=52;let q=g.createLinearGradient(x-38,y-38,x+38,y+38);q.addColorStop(0,a);q.addColorStop(1,b);g.fillStyle=q;g.beginPath();g.arc(x,y,38,0,7);g.fill();g.lineWidth=4;g.strokeStyle="#fff";g.stroke();g.fillStyle="#fff";g.font=`700 36px ${POP}`;g.textAlign="center";g.fillText(n,x,y+13)});
+  g.textAlign="left";g.fillStyle="#fff";g.font=`700 70px ${MLF}`;g.shadowColor="rgba(255,200,61,.5)";g.shadowBlur=18;g.fillText("അരീക്കോട്",38,146);
+  g.restore();
+}
+
+function framePath(w,h,r){rr(-w/2,-h/2,w,h,r)}
+function photo(){
+  g.save();g.translate(FR.cx,FR.cy);
+  g.save();g.rotate(-FR.a*1.4);framePath(FR.w+44,FR.h+40,34);let q=g.createLinearGradient(-FR.w/2,-FR.h/2,FR.w/2,FR.h/2);q.addColorStop(0,"#ffc83d");q.addColorStop(.5,"#ff2d9a");q.addColorStop(1,"#8b3dff");g.fillStyle=q;g.globalAlpha=.9;g.fill();g.restore();
+  g.rotate(FR.a);
+  g.shadowColor="rgba(0,0,0,.55)";g.shadowBlur=40;g.shadowOffsetY=16;framePath(FR.w+28,FR.h+28,26);g.fillStyle="#fff";g.fill();g.shadowColor="transparent";
+  g.save();framePath(FR.w,FR.h,18);g.clip();
+  if(PST.img){const im=PST.img,s=Math.max(FR.w/im.width,FR.h/im.height)*PST.zoom,dw=im.width*s,dh=im.height*s;clampOff(dw,dh);g.drawImage(im,-dw/2+PST.ox,-dh/2+PST.oy,dw,dh)}
+  else{q=g.createLinearGradient(0,-FR.h/2,0,FR.h/2);q.addColorStop(0,"#e9ecff");q.addColorStop(1,"#c9cff5");g.fillStyle=q;g.fillRect(-FR.w/2,-FR.h/2,FR.w,FR.h);
+    g.fillStyle="#9aa3d8";g.beginPath();g.arc(0,-50,70,0,7);g.fill();g.beginPath();g.ellipse(0,150,140,120,0,Math.PI,0);g.fill();
+    g.fillStyle="#5b64a8";g.font=`700 30px ${MLF}`;g.textAlign="center";g.fillText("നിങ്ങളുടെ ഫോട്ടോ",0,FR.h/2-30)}
+  g.restore();
+  g.lineWidth=5;g.strokeStyle="#ffc83d";framePath(FR.w+28,FR.h+28,26);g.stroke();
+  g.restore();
+}
+function clampOff(dw,dh){const mx=Math.max(0,(dw-FR.w)/2),my=Math.max(0,(dh-FR.h)/2);PST.ox=Math.max(-mx,Math.min(mx,PST.ox));PST.oy=Math.max(-my,Math.min(my,PST.oy))}
+
+function slogan(){
+  g.save();g.textAlign="left";g.font=`700 100px ${MLF}`;
+  [["ഞാനും",928],["പങ്കെടുക്കും",1042]].forEach(([t,y],i)=>{const s=fit(t,`700 $px ${MLF}`,i?96:108,560);g.lineWidth=10;g.lineJoin="round";g.strokeStyle="#0b1458";g.strokeText(t,62,y);
+    const q=g.createLinearGradient(0,y-90,0,y);q.addColorStop(0,"#ffffff");q.addColorStop(1,i?"#ffd75e":"#ffe9a8");g.fillStyle=q;g.shadowColor="rgba(255,200,61,.45)";g.shadowBlur=24;g.fillText(t,62,y);g.shadowBlur=0});
+  g.fillStyle="#ffc83d";rr(64,1068,220,10,5);g.fill();g.fillStyle="#3fd0ff";rr(296,1068,70,10,5);g.fill();
+  g.restore();
+}
+
+function nameBand(){
+  const name=PST.name||"YOUR NAME",sub=PST.sub||"SUB DISTRICT";
+  g.save();g.translate(540,1178);g.rotate(-.025);
+  g.beginPath();g.moveTo(-510,-58);g.lineTo(480,-66);g.lineTo(520,-6);g.lineTo(486,56);g.lineTo(-500,62);g.lineTo(-528,4);g.closePath();
+  let q=g.createLinearGradient(-520,0,520,0);q.addColorStop(0,"#ff2d9a");q.addColorStop(.5,"#ff5a3d");q.addColorStop(1,"#ffb400");
+  g.shadowColor="rgba(0,0,0,.5)";g.shadowBlur=30;g.shadowOffsetY=10;g.fillStyle=q;g.fill();g.shadowColor="transparent";
+  g.lineWidth=4;g.strokeStyle="rgba(255,255,255,.85)";g.stroke();
+  g.fillStyle="#fff";g.textAlign="center";fit(name,`700 $px ${POP}`,66,900);g.shadowColor="rgba(80,0,40,.5)";g.shadowBlur=10;g.fillText(name,0,23);
+  g.restore();
+  g.save();g.translate(540,1272);
+  g.font=`700 34px ${POP}`;const w1=g.measureText(sub).width;const W=w1+120;
+  g.beginPath();g.moveTo(-W/2,0);g.lineTo(-W/2+24,-32);g.lineTo(W/2-24,-32);g.lineTo(W/2,0);g.lineTo(W/2-24,32);g.lineTo(-W/2+24,32);g.closePath();
+  g.fillStyle="#0b1458";g.fill();g.lineWidth=3;g.strokeStyle="#ffc83d";g.stroke();
+  g.textAlign="center";g.fillStyle="#ffd75e";g.font=`700 34px ${POP}`;g.fillText(sub,0,12);
+  g.restore();
+  g.save();g.textAlign="center";g.fillStyle="rgba(255,255,255,.75)";g.font=`900 24px ${COF}`;const t1="KATF ",t2="മലപ്പുറം ജില്ലാ കമ്മിറ്റി";const a=g.measureText(t1).width;g.font=`700 24px ${MLF}`;const b=g.measureText(t2).width;let x0=540-(a+b)/2;g.textAlign="left";g.font=`900 24px ${COF}`;g.fillText(t1,x0,1334);g.font=`700 24px ${MLF}`;g.fillText(t2,x0+a,1334);g.restore();
+}
+
+function drawPoster(){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,PW,PH);background();header();titles();dateCard();photo();slogan();nameBand()}
+
+const pov=$("pov");
+function openPoster(data){
+  pov.hidden=false;document.body.style.overflow="hidden";
+  if(data){setPerson(data)}else{$("pLook").hidden=false;$("pMake").hidden=true;$("lkMsg").textContent="";setTimeout(()=>$("lkPh").focus(),50)}
+}
+function setPerson(d){
+  PST.name=d.name;PST.sub=d.sub;
+  $("pWho").innerHTML=`<b>${esc(d.name)}</b>${esc(d.sub)} ഉപജില്ല`;
+  $("pLook").hidden=true;$("pMake").hidden=false;
+  loadFonts().then(drawPoster);drawPoster();
+}
+function closePoster(){pov.hidden=true;document.body.style.overflow=""}
+$("povX").addEventListener("click",closePoster);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!pov.hidden)closePoster()});
+$("openPoster").addEventListener("click",()=>openPoster());
+$("posterAgain").addEventListener("click",()=>openPoster(lastReg));
+$("pOther").addEventListener("click",()=>{PST.img=null;PST.zoom=1;$("pZoom").value=1;openPoster()});
+const lk=$("lkPh");lk.addEventListener("input",()=>{lk.value=lk.value.replace(/\D/g,"").slice(0,10);$("lkMsg").textContent=""});
+$("lkF").addEventListener("submit",async e=>{
+  e.preventDefault();const p=lk.value;
+  if(!/^[6-9]\d{9}$/.test(p)){$("lkMsg").textContent="ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക";return}
+  if(!READY){$("lkMsg").textContent="സെർവർ ലിങ്ക് ചേർത്തിട്ടില്ല";return}
+  const b=$("lkGo");b.disabled=true;b.textContent="തിരയുന്നു…";
+  try{const r=await api({action:"lookup",phone:p});
+    if(r.ok)setPerson(r);
+    else if(r.error==="not_found")$("lkMsg").textContent="ഈ നമ്പറിൽ രജിസ്ട്രേഷൻ കണ്ടെത്തിയില്ല. ആദ്യം രജിസ്റ്റർ ചെയ്യുക.";
+    else $("lkMsg").textContent="വിവരങ്ങൾ ലഭിച്ചില്ല. വീണ്ടും ശ്രമിക്കുക.";
+  }catch(err){$("lkMsg").textContent="സെർവറുമായി ബന്ധിപ്പിക്കാനായില്ല"}
+  b.disabled=false;b.textContent="പോസ്റ്റർ തയ്യാറാക്കുക";
+});
+$("pFile").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{PST.img=im;PST.zoom=1;PST.ox=0;PST.oy=0;$("pZoom").value=1;drawPoster()};
+  im.onerror=()=>toast("ഈ ഫോട്ടോ തുറക്കാനായില്ല. JPG/PNG ഫോട്ടോ തിരഞ്ഞെടുക്കുക.");im.src=u;e.target.value="";
+});
+$("pZoom").addEventListener("input",e=>{PST.zoom=+e.target.value;drawPoster()});
+{let drag=null;
+ const pt=e=>{const r=pc.getBoundingClientRect();return{x:(e.clientX-r.left)*PW/r.width,y:(e.clientY-r.top)*PH/r.height}};
+ pc.addEventListener("pointerdown",e=>{if(!PST.img)return;const p=pt(e);if(Math.abs(p.x-FR.cx)<FR.w/2+30&&Math.abs(p.y-FR.cy)<FR.h/2+30){drag={p,ox:PST.ox,oy:PST.oy};pc.setPointerCapture(e.pointerId);e.preventDefault()}});
+ pc.addEventListener("pointermove",e=>{if(!drag)return;const p=pt(e),dx=p.x-drag.p.x,dy=p.y-drag.p.y,c=Math.cos(-FR.a),s=Math.sin(-FR.a);PST.ox=drag.ox+dx*c-dy*s;PST.oy=drag.oy+dx*s+dy*c;drawPoster()});
+ const end=()=>drag=null;pc.addEventListener("pointerup",end);pc.addEventListener("pointercancel",end);
+ pc.addEventListener("wheel",e=>{if(!PST.img)return;e.preventDefault();PST.zoom=Math.max(1,Math.min(3,PST.zoom-e.deltaY*.002));$("pZoom").value=PST.zoom;drawPoster()},{passive:false});
+}
+function posterBlob(){return new Promise(ok=>{drawPoster();pc.toBlob(ok,"image/jpeg",.95)})}
+const pname=()=>`KATF_Campaign_${(PST.name||"POSTER").replace(/[^A-Z0-9]+/g,"_")}.jpg`;
+$("pDl").addEventListener("click",async()=>{if(!PST.img&&!confirmNoPhoto())return;const b=await posterBlob();saveBlob(pname(),b);toast("പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്തു")});
+$("pShare").addEventListener("click",async()=>{
+  const b=await posterBlob(),file=new File([b],pname(),{type:"image/jpeg"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"KATF മലപ്പുറം ജില്ലാ സമ്മേളനം",text:"ഞാനും പങ്കെടുക്കും - KATF മലപ്പുറം ജില്ലാ സമ്മേളനം, ഡിസംബർ 19, 20 അരീക്കോട്"})}catch(e){}}
+  else{saveBlob(pname(),b);toast("ഷെയർ ലഭ്യമല്ല, പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്തു")}
+});
+let warned=false;function confirmNoPhoto(){if(warned)return true;warned=true;toast("ഫോട്ടോ ചേർത്തിട്ടില്ല. ഫോട്ടോ ഇല്ലാതെ ഡൗൺലോഡ് ചെയ്യാൻ വീണ്ടും അമർത്തുക.");return false}
 }
 
 </script>
