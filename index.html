@@ -309,7 +309,7 @@ td.pn{font-family:Poppins,sans-serif;font-size:14px;white-space:nowrap}
 .make{max-width:1100px;margin:8px auto 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
 @media(max-width:820px){.make{grid-template-columns:minmax(0,1fr)}}
 .pv{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 2px rgba(255,200,61,.5);max-width:540px;margin:0 auto;width:100%}
-.pv canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+.pv canvas{display:block;width:100%;height:auto}
 .ctl{display:grid;gap:14px;background:rgba(10,18,70,.7);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:20px}
 .who2{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--soft)}
 .who2 b{display:block;color:#fff;font:700 19px Poppins,sans-serif}
@@ -334,15 +334,33 @@ td.pn{font-family:Poppins,sans-serif;font-size:14px;white-space:nowrap}
     <div class="pv"><canvas id="pc" width="1080" height="1350" aria-label="ക്യാമ്പയിൻ പോസ്റ്റർ പ്രിവ്യൂ"></canvas></div>
     <div class="ctl">
       <div class="who2" id="pWho"></div>
-      <div class="up"><button class="pbtn gold" type="button" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg>ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക</button><input id="pFile" type="file" accept="image/*" aria-label="ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക"></div>
-      <div class="zm"><label for="pZoom">ഫോട്ടോ വലുപ്പം</label><input id="pZoom" type="range" min="1" max="3" step="0.01" value="1"></div>
-      <p class="hint">ഫോട്ടോ ശരിയായ സ്ഥാനത്ത് വരാൻ പോസ്റ്ററിലെ ഫോട്ടോയിൽ തൊട്ട് നീക്കുക</p>
+      <div class="up"><button class="pbtn gold" type="button" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="4"/></svg><span id="pUpTxt">ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക</span></button><input id="pFile" type="file" accept="image/*" aria-label="ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക"></div>
+      <p class="hint">ഫോട്ടോ തിരഞ്ഞെടുത്താൽ ക്രോപ്പ് ചെയ്യാനുള്ള സ്ക്രീൻ തുറക്കും</p>
       <button class="pbtn" id="pDl" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്യുക</button>
       <div class="row2"><button class="pbtn line" id="pShare" type="button">ഷെയർ ചെയ്യുക</button><button class="pbtn line" id="pOther" type="button">മറ്റൊരു നമ്പർ</button></div>
     </div>
   </div>
 </div>
 
+<style>
+.cov{position:fixed;inset:0;z-index:48;background:rgba(3,6,25,.92);backdrop-filter:blur(8px);display:grid;place-items:center;padding:14px;overflow:auto}
+.cov[hidden]{display:none}
+.cbox{width:min(420px,100%);display:grid;gap:12px;text-align:center}
+.cbox h3{margin:0;font-size:22px}
+.cbox p{margin:0;color:var(--soft);font-size:14px}
+.cst{border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px var(--gold),0 20px 50px rgba(0,0,0,.6);width:min(100%,calc((100svh - 260px)*.805));margin:0 auto}
+.cst canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+.cbox input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+</style>
+<div class="cov" id="cov" hidden role="dialog" aria-modal="true" aria-labelledby="covT">
+  <div class="cbox">
+    <h3 id="covT">ഫോട്ടോ ക്രോപ്പ് ചെയ്യുക</h3>
+    <p>ഫോട്ടോ വലിച്ചുനീക്കി സ്ഥാനം ശരിയാക്കുക, വലുപ്പം സ്ലൈഡർ വഴി മാറ്റുക</p>
+    <div class="cst"><canvas id="cc"></canvas></div>
+    <input id="cZoom" type="range" min="1" max="4" step="0.01" value="1" aria-label="വലുപ്പം">
+    <div class="row2"><button class="pbtn line" id="cCancel" type="button">റദ്ദാക്കുക</button><button class="pbtn gold" id="cOk" type="button">ഫോട്ടോ ചേർക്കുക</button></div>
+  </div>
+</div>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="admT">
   <div class="pan">
     <div class="ph"><h2 id="admT"><span class="k">KATF</span> അഡ്മിൻ പാനൽ</h2><button class="x" id="xBtn" aria-label="അടയ്ക്കുക">×</button></div>
@@ -625,29 +643,40 @@ function photo(){
 function clampOff(dw,dh){const mx=Math.max(0,(dw-FR.w)/2),my=Math.max(0,(dh-FR.h)/2);PST.ox=Math.max(-mx,Math.min(mx,PST.ox));PST.oy=Math.max(-my,Math.min(my,PST.oy))}
 
 function slogan(){
-  g.save();g.textAlign="left";g.font=`700 100px ${MLF}`;
-  [["ഞാനും",928],["പങ്കെടുക്കും",1042]].forEach(([t,y],i)=>{const s=fit(t,`700 $px ${MLF}`,i?96:108,560);g.lineWidth=10;g.lineJoin="round";g.strokeStyle="#0b1458";g.strokeText(t,62,y);
+  g.save();g.textAlign="left";
+  [["ഞാനും",952],["പങ്കെടുക്കും",1070]].forEach(([t,y],i)=>{fit(t,`700 $px ${MLF}`,i?96:108,540);g.lineWidth=10;g.lineJoin="round";g.strokeStyle="#0b1458";g.strokeText(t,62,y);
     const q=g.createLinearGradient(0,y-90,0,y);q.addColorStop(0,"#ffffff");q.addColorStop(1,i?"#ffd75e":"#ffe9a8");g.fillStyle=q;g.shadowColor="rgba(255,200,61,.45)";g.shadowBlur=24;g.fillText(t,62,y);g.shadowBlur=0});
-  g.fillStyle="#ffc83d";rr(64,1068,220,10,5);g.fill();g.fillStyle="#3fd0ff";rr(296,1068,70,10,5);g.fill();
+  g.fillStyle="#ffc83d";rr(64,1098,220,10,5);g.fill();g.fillStyle="#3fd0ff";rr(296,1098,70,10,5);g.fill();
+  g.globalAlpha=.85;const s=56;if(embI.complete&&embI.naturalWidth){g.save();g.beginPath();g.arc(62+s/2,1218,s/2,0,7);g.clip();g.drawImage(embI,62,1218-s/2,s,s);g.restore()}
+  g.fillStyle="#fff";g.font=`900 28px ${COF}`;g.fillText("KATF",132,1214);const a=g.measureText("KATF ").width;g.font=`700 26px ${MLF}`;g.fillStyle="#b9c3ff";g.fillText("മലപ്പുറം ജില്ലാ കമ്മിറ്റി",132,1246);g.globalAlpha=1;
   g.restore();
 }
-
+/* draw text centred at 0,y; never wider than maxW */
+function fitText(t,font,max,min,maxW,y){
+  let s=max;g.font=font.replace("$",s);while(g.measureText(t).width>maxW&&s>min){s--;g.font=font.replace("$",s)}
+  const w=g.measureText(t).width;g.save();if(w>maxW)g.scale(maxW/w,1);g.fillText(t,0,y+s*.35);g.restore();
+}
 function nameBand(){
   const name=PST.name||"YOUR NAME",sub=PST.sub||"SUB DISTRICT";
-  g.save();g.translate(540,1178);g.rotate(-.025);
-  g.beginPath();g.moveTo(-510,-58);g.lineTo(480,-66);g.lineTo(520,-6);g.lineTo(486,56);g.lineTo(-500,62);g.lineTo(-528,4);g.closePath();
-  let q=g.createLinearGradient(-520,0,520,0);q.addColorStop(0,"#ff2d9a");q.addColorStop(.5,"#ff5a3d");q.addColorStop(1,"#ffb400");
-  g.shadowColor="rgba(0,0,0,.5)";g.shadowBlur=30;g.shadowOffsetY=10;g.fillStyle=q;g.fill();g.shadowColor="transparent";
-  g.lineWidth=4;g.strokeStyle="rgba(255,255,255,.85)";g.stroke();
-  g.fillStyle="#fff";g.textAlign="center";fit(name,`700 $px ${POP}`,66,900);g.shadowColor="rgba(80,0,40,.5)";g.shadowBlur=10;g.fillText(name,0,23);
+  const W=FR.w+70,cx=FR.cx-8,cy=FR.cy+FR.h/2+40;
+  g.save();g.translate(cx,cy);g.rotate(-.03);
+  g.beginPath();g.moveTo(-W/2+14,-46);g.lineTo(W/2-12,-50);g.lineTo(W/2+18,-2);g.lineTo(W/2-8,46);g.lineTo(-W/2+8,50);g.lineTo(-W/2-18,4);g.closePath();
+  let q=g.createLinearGradient(-W/2,0,W/2,0);q.addColorStop(0,"#ff2d9a");q.addColorStop(.5,"#ff5a3d");q.addColorStop(1,"#ffb400");
+  g.shadowColor="rgba(0,0,0,.5)";g.shadowBlur=28;g.shadowOffsetY=10;g.fillStyle=q;g.fill();g.shadowColor="transparent";
+  g.lineWidth=4;g.strokeStyle="rgba(255,255,255,.9)";g.stroke();
+  g.fillStyle="#fff";g.textAlign="center";g.shadowColor="rgba(80,0,40,.5)";g.shadowBlur=8;
+  const NW=W-70,F=`700 $px ${POP}`;g.font=F.replace("$",34);
+  const ws=name.split(" ");
+  if(g.measureText(name).width<=NW||ws.length<2)fitText(name,F,60,14,NW,0);
+  else{let best=null;for(let i=1;i<ws.length;i++){const a=ws.slice(0,i).join(" "),b=ws.slice(i).join(" "),m=Math.max(g.measureText(a).width,g.measureText(b).width);if(!best||m<best.m)best={a,b,m}}
+    fitText(best.a,F,38,12,NW,-21);fitText(best.b,F,38,12,NW,21)}
   g.restore();
-  g.save();g.translate(540,1272);
-  g.font=`700 34px ${POP}`;const w1=g.measureText(sub).width;const W=w1+120;
-  g.beginPath();g.moveTo(-W/2,0);g.lineTo(-W/2+24,-32);g.lineTo(W/2-24,-32);g.lineTo(W/2,0);g.lineTo(W/2-24,32);g.lineTo(-W/2+24,32);g.closePath();
-  g.fillStyle="#0b1458";g.fill();g.lineWidth=3;g.strokeStyle="#ffc83d";g.stroke();
-  g.textAlign="center";g.fillStyle="#ffd75e";g.font=`700 34px ${POP}`;g.fillText(sub,0,12);
+  g.save();g.translate(cx,cy+92);
+  g.font=`700 32px ${POP}`;const BW=Math.min(W-30,g.measureText(sub).width+96);
+  g.beginPath();g.moveTo(-BW/2,0);g.lineTo(-BW/2+22,-30);g.lineTo(BW/2-22,-30);g.lineTo(BW/2,0);g.lineTo(BW/2-22,30);g.lineTo(-BW/2+22,30);g.closePath();
+  g.fillStyle="#0b1458";g.shadowColor="rgba(0,0,0,.4)";g.shadowBlur=16;g.fill();g.shadowColor="transparent";g.lineWidth=3;g.strokeStyle="#ffc83d";g.stroke();
+  g.fillStyle="#ffd75e";g.textAlign="center";fitText(sub,`700 $px ${POP}`,32,12,BW-60,0);
   g.restore();
-  g.save();g.textAlign="center";g.fillStyle="rgba(255,255,255,.75)";g.font=`900 24px ${COF}`;const t1="KATF ",t2="മലപ്പുറം ജില്ലാ കമ്മിറ്റി";const a=g.measureText(t1).width;g.font=`700 24px ${MLF}`;const b=g.measureText(t2).width;let x0=540-(a+b)/2;g.textAlign="left";g.font=`900 24px ${COF}`;g.fillText(t1,x0,1334);g.font=`700 24px ${MLF}`;g.fillText(t2,x0+a,1334);g.restore();
 }
 
 function drawPoster(){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,PW,PH);background();header();titles();dateCard();photo();slogan();nameBand()}
@@ -665,10 +694,10 @@ function setPerson(d){
 }
 function closePoster(){pov.hidden=true;document.body.style.overflow=""}
 $("povX").addEventListener("click",closePoster);
-addEventListener("keydown",e=>{if(e.key==="Escape"&&!pov.hidden)closePoster()});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("cov").hidden){$("cov").hidden=true;return}if(!pov.hidden)closePoster()});
 $("openPoster").addEventListener("click",()=>openPoster());
 $("posterAgain").addEventListener("click",()=>openPoster(lastReg));
-$("pOther").addEventListener("click",()=>{PST.img=null;PST.zoom=1;$("pZoom").value=1;openPoster()});
+$("pOther").addEventListener("click",()=>{PST.img=null;$("pUpTxt").textContent="ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക";openPoster()});
 const lk=$("lkPh");lk.addEventListener("input",()=>{lk.value=lk.value.replace(/\D/g,"").slice(0,10);$("lkMsg").textContent=""});
 $("lkF").addEventListener("submit",async e=>{
   e.preventDefault();const p=lk.value;
@@ -682,19 +711,34 @@ $("lkF").addEventListener("submit",async e=>{
   }catch(err){$("lkMsg").textContent="സെർവറുമായി ബന്ധിപ്പിക്കാനായില്ല"}
   b.disabled=false;b.textContent="പോസ്റ്റർ തയ്യാറാക്കുക";
 });
+/* crop on upload */
+const CW=744,CH=924,cc=$("cc"),cg=cc.getContext("2d");cc.width=CW;cc.height=CH;
+const CR={im:null,z:1,x:0,y:0};
+function cDraw(){const im=CR.im;if(!im)return;const s=Math.max(CW/im.width,CH/im.height)*CR.z,dw=im.width*s,dh=im.height*s;
+  const mx=(dw-CW)/2,my=(dh-CH)/2;CR.x=Math.max(-mx,Math.min(mx,CR.x));CR.y=Math.max(-my,Math.min(my,CR.y));
+  cg.fillStyle="#fff";cg.fillRect(0,0,CW,CH);cg.drawImage(im,(CW-dw)/2+CR.x,(CH-dh)/2+CR.y,dw,dh);
+  cg.strokeStyle="rgba(255,255,255,.55)";cg.lineWidth=2;cg.beginPath();for(const k of[1,2]){cg.moveTo(CW*k/3,0);cg.lineTo(CW*k/3,CH);cg.moveTo(0,CH*k/3);cg.lineTo(CW,CH*k/3)}cg.stroke()}
+function cRender(){const o=document.createElement("canvas");o.width=CW;o.height=CH;const x=o.getContext("2d"),im=CR.im,s=Math.max(CW/im.width,CH/im.height)*CR.z,dw=im.width*s,dh=im.height*s;x.fillStyle="#fff";x.fillRect(0,0,CW,CH);x.drawImage(im,(CW-dw)/2+CR.x,(CH-dh)/2+CR.y,dw,dh);return o}
+const cov=$("cov");
 $("pFile").addEventListener("change",e=>{
   const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{PST.img=im;PST.zoom=1;PST.ox=0;PST.oy=0;$("pZoom").value=1;drawPoster()};
+  im.onload=()=>{CR.im=im;CR.z=1;CR.x=0;CR.y=0;$("cZoom").value=1;cov.hidden=false;cDraw()};
   im.onerror=()=>toast("ഈ ഫോട്ടോ തുറക്കാനായില്ല. JPG/PNG ഫോട്ടോ തിരഞ്ഞെടുക്കുക.");im.src=u;e.target.value="";
 });
-$("pZoom").addEventListener("input",e=>{PST.zoom=+e.target.value;drawPoster()});
-{let drag=null;
- const pt=e=>{const r=pc.getBoundingClientRect();return{x:(e.clientX-r.left)*PW/r.width,y:(e.clientY-r.top)*PH/r.height}};
- pc.addEventListener("pointerdown",e=>{if(!PST.img)return;const p=pt(e);if(Math.abs(p.x-FR.cx)<FR.w/2+30&&Math.abs(p.y-FR.cy)<FR.h/2+30){drag={p,ox:PST.ox,oy:PST.oy};pc.setPointerCapture(e.pointerId);e.preventDefault()}});
- pc.addEventListener("pointermove",e=>{if(!drag)return;const p=pt(e),dx=p.x-drag.p.x,dy=p.y-drag.p.y,c=Math.cos(-FR.a),s=Math.sin(-FR.a);PST.ox=drag.ox+dx*c-dy*s;PST.oy=drag.oy+dx*s+dy*c;drawPoster()});
- const end=()=>drag=null;pc.addEventListener("pointerup",end);pc.addEventListener("pointercancel",end);
- pc.addEventListener("wheel",e=>{if(!PST.img)return;e.preventDefault();PST.zoom=Math.max(1,Math.min(3,PST.zoom-e.deltaY*.002));$("pZoom").value=PST.zoom;drawPoster()},{passive:false});
+$("cZoom").addEventListener("input",e=>{CR.z=+e.target.value;cDraw()});
+$("cCancel").addEventListener("click",()=>cov.hidden=true);
+$("cOk").addEventListener("click",()=>{PST.img=cRender();PST.zoom=1;PST.ox=0;PST.oy=0;cov.hidden=true;$("pUpTxt").textContent="ഫോട്ടോ മാറ്റുക";drawPoster()});
+{const ptrs=new Map();let start=null;
+ const pt=e=>{const r=cc.getBoundingClientRect();return{x:(e.clientX-r.left)*CW/r.width,y:(e.clientY-r.top)*CH/r.height}};
+ const snap=()=>{const a=[...ptrs.values()];start={x:CR.x,y:CR.y,z:CR.z,c:a.length>1?{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}:a[0],d:a.length>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0}};
+ cc.addEventListener("pointerdown",e=>{cc.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,pt(e));snap();e.preventDefault()});
+ cc.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,pt(e));const a=[...ptrs.values()];
+   if(a.length>1&&start.d){const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);CR.z=Math.max(1,Math.min(4,start.z*d/start.d));$("cZoom").value=CR.z}
+   const c=a.length>1?{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}:a[0];CR.x=start.x+c.x-start.c.x;CR.y=start.y+c.y-start.c.y;cDraw()});
+ const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size)snap()};cc.addEventListener("pointerup",up);cc.addEventListener("pointercancel",up);
+ cc.addEventListener("wheel",e=>{e.preventDefault();CR.z=Math.max(1,Math.min(4,CR.z-e.deltaY*.002));$("cZoom").value=CR.z;cDraw()},{passive:false});
 }
+
 function posterBlob(){return new Promise(ok=>{drawPoster();pc.toBlob(ok,"image/jpeg",.95)})}
 const pname=()=>`KATF_Campaign_${(PST.name||"POSTER").replace(/[^A-Z0-9]+/g,"_")}.jpg`;
 $("pDl").addEventListener("click",async()=>{if(!PST.img&&!confirmNoPhoto())return;const b=await posterBlob();saveBlob(pname(),b);toast("പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്തു")});
