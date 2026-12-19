@@ -6,7 +6,7 @@
 <title>KATF മലപ്പുറം ജില്ലാ സമ്മേളനം രജിസ്ട്രേഷൻ</title>
 <meta name="claude:search" content="Registration page for a teachers' federation district conference, set in a deep navy night sky with twinkling stars, aurora glow, a waving federation flag, the emblem and a moonlit Kerala backwater scene. A form takes name, sub-district and phone and shows a welcome message; a small Admin panel closes registration and downloads the list as PDF with a signature column or as Excel, overall or by sub-district. Event sign-up sheet, attendee registration form.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@144,900,100,0&family=Manjari:wght@400;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@144,900,100,0&family=Manjari:wght@400;700&family=Poppins:wght@500;600;700&family=Amiri:wght@700&family=Anek+Malayalam:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--navy:#050a26;--navy2:#0b1758;--blue:#2847e8;--cy:#3fd0ff;--mag:#ff2d9a;--pur:#8b3dff;--red:#ff2a1f;--grn:#2bd46a;--gold:#ffc83d;--ink:#17163a;--mut:#5b5a7a;--soft:#b9c3ff;
 --cooper:"Cooper Black","Cooper Std Black","Cooper Std","Cooper BT",Fraunces,Georgia,serif;--ml:Manjari,"Noto Sans Malayalam",sans-serif}
@@ -361,6 +361,33 @@ td.pn{font-family:Poppins,sans-serif;font-size:14px;white-space:nowrap}
     <div class="row2"><button class="pbtn line" id="cCancel" type="button">റദ്ദാക്കുക</button><button class="pbtn gold" id="cOk" type="button">ഫോട്ടോ ചേർക്കുക</button></div>
   </div>
 </div>
+<style>
+.wab{display:inline-flex;align-items:center;gap:6px;min-height:38px;border:0;border-radius:10px;padding:6px 12px 4px;background:#25d366;color:#fff;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.wab:hover{background:#1fb858}
+.wab.done{background:#e7f8ee;color:#0b8a3e;box-shadow:inset 0 0 0 2px #25d366;font-family:Poppins,sans-serif;font-size:12.5px}
+.wab svg{flex:none}
+.nf{display:grid;gap:6px}.nf label{font-weight:700;font-size:15px}
+.nf input{width:100%;min-height:54px;border-radius:14px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font:700 21px/1.4 var(--ml);padding:8px 14px 6px}
+.nf input:focus{outline:none;border-color:var(--gold)}
+.nf input:disabled{opacity:.6}
+.pbtn.wa{background:linear-gradient(180deg,#2bd46a,#12a64c);box-shadow:0 0 24px rgba(43,212,106,.45)}
+.shd{display:inline-flex;align-items:center;gap:6px;background:rgba(43,212,106,.16);border:2px solid #2bd46a;color:#7dffae;font:700 15px Poppins,sans-serif;padding:5px 14px 4px;border-radius:99px}
+.ivst{min-height:0}
+</style>
+<div class="pov" id="iv" hidden role="dialog" aria-modal="true" aria-labelledby="ivT">
+  <div class="phd"><h2 id="ivT"><span class="k" style="color:var(--red)">KATF</span> ക്ഷണക്കത്ത്</h2><button class="x" id="ivX" aria-label="അടയ്ക്കുക">×</button></div>
+  <div class="make">
+    <div class="pv"><canvas id="ic" width="1080" height="1600" aria-label="ക്ഷണക്കത്ത് പ്രിവ്യൂ"></canvas></div>
+    <div class="ctl">
+      <div class="who2" id="ivWho"></div>
+      <div class="nf"><label for="ivName">പ്രിയ സുഹൃത്തേ, ശേഷം വരുന്ന പേര് (മലയാളത്തിൽ)</label><input id="ivName" type="text" lang="ml" autocomplete="off" maxlength="80"><p class="hint" id="ivHint"></p></div>
+      <button class="pbtn wa" id="ivWa" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7z"/><path d="M9 9.5c.3 2.2 2.3 4.2 5 5l1.2-1.3-1.8-1-.8.7c-.8-.4-1.6-1.2-2-2l.7-.8-1-1.8z" fill="currentColor" stroke="none"/></svg>WhatsApp-ലേക്ക് ഷെയർ ചെയ്യുക</button>
+      <div class="ivst" id="ivSt"></div>
+      <div class="row2"><button class="pbtn line" id="ivDl" type="button">ചിത്രം ഡൗൺലോഡ്</button><button class="pbtn line" id="ivNext" type="button">അടുത്തയാൾ →</button></div>
+      <p class="hint">ബട്ടൺ അമർത്തിയാൽ രജിസ്റ്റർ ചെയ്ത നമ്പറിന്റെ WhatsApp ചാറ്റ് സന്ദേശത്തോടെ തുറക്കും. ക്ഷണക്കത്തിന്റെ ചിത്രം കോപ്പി ആകും; ചാറ്റിൽ Paste ചെയ്ത് അയച്ചാൽ മതി. കോപ്പി നടന്നില്ലെങ്കിൽ ചിത്രം ഡൗൺലോഡ് ആകും, അത് അറ്റാച്ച് ചെയ്യുക.</p>
+    </div>
+  </div>
+</div>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="admT">
   <div class="pan">
     <div class="ph"><h2 id="admT"><span class="k">KATF</span> അഡ്മിൻ പാനൽ</h2><button class="x" id="xBtn" aria-label="അടയ്ക്കുക">×</button></div>
@@ -482,7 +509,7 @@ function renderAdmin(){
   <div class="bars">${SUBS.map(e=>`<button class="bar${filt===e?" on":""}" data-s="${e}"><span><span class="l">${e}</span><span class="g"><i style="width:${(cnt[e]||0)/mx*100}%"></i></span></span><span class="n">${cnt[e]||0}</span></button>`).join("")}</div>
   <div class="tools"><select id="fs" aria-label="ഉപജില്ല"><option value="">എല്ലാ ഉപജില്ലകളും (മൊത്തം)</option>${SUBS.map(e=>`<option value="${e}"${filt===e?" selected":""}>${e}</option>`).join("")}</select>
   <button class="btn pdf" id="bPdf">PDF ഡൗൺലോഡ്</button><button class="btn xls" id="bXls">Excel ഡൗൺലോഡ്</button></div>
-  ${list.length?`<div class="tw"><table class="stack"><thead><tr><th>ക്രമം</th><th>പേര്</th><th>സ്കൂൾ</th><th>ഉപജില്ല</th><th>ഫോൺ</th><th></th></tr></thead><tbody>${list.map((r,i)=>`<tr><td>${i+1}</td><td class="nm">${esc(r.name)}</td><td class="nm">${esc(r.school)}</td><td class="nm">${esc(r.sub)}</td><td class="pn">${esc(r.phone)}</td><td><button class="del" data-p="${esc(r.phone)}" aria-label="നീക്കം ചെയ്യുക" title="നീക്കം ചെയ്യുക">✕</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="msg">ഇതുവരെ രജിസ്ട്രേഷനുകളൊന്നുമില്ല</div>`}`;
+  ${list.length?`<div class="tw"><table class="stack"><thead><tr><th>ക്രമം</th><th>പേര്</th><th>സ്കൂൾ</th><th>ഉപജില്ല</th><th>ഫോൺ</th><th></th><th>WhatsApp</th></tr></thead><tbody>${list.map((r,i)=>`<tr><td data-l="ക്രമം">${i+1}</td><td class="nm" data-l="പേര്">${esc(r.name)}</td><td class="nm" data-l="സ്കൂൾ">${esc(r.school)}</td><td class="nm" data-l="ഉപജില്ല">${esc(r.sub)}</td><td class="pn" data-l="ഫോൺ">${esc(r.phone)}</td><td data-l=""><button class="del" data-p="${esc(r.phone)}" aria-label="നീക്കം ചെയ്യുക" title="നീക്കം ചെയ്യുക">✕</button></td><td data-l="WhatsApp">${waCell(r)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="msg">ഇതുവരെ രജിസ്ട്രേഷനുകളൊന്നുമില്ല</div>`}`;
   $("sw").onclick=async()=>{try{const r=await api({action:"setOpen",password:pass,open:!isOpen});if(r.ok){isOpen=r.open;if($("vDone").hidden)view(isOpen?"form":"closed");renderAdmin()}else toast("മാറ്റാനായില്ല")}catch(e){toast("മാറ്റാനായില്ല")}};
   $("rf").onclick=load;
   $("fs").onchange=e=>{filt=e.target.value;renderAdmin()};
@@ -491,6 +518,7 @@ function renderAdmin(){
     if(!b.dataset.c){b.dataset.c=1;b.textContent="?";toast("നീക്കം ചെയ്യാൻ വീണ്ടും അമർത്തുക");setTimeout(()=>{b.dataset.c="";b.textContent="✕"},3000);return}
     try{const r=await api({action:"delete",password:pass,phone:b.dataset.p});if(r.ok){rows=rows.filter(x=>x.phone!==b.dataset.p);renderAdmin()}else toast("നീക്കം ചെയ്യാനായില്ല")}catch(e){toast("നീക്കം ചെയ്യാനായില്ല")}
   });
+  pb.querySelectorAll(".wab").forEach(b=>b.onclick=()=>openInvite(b.dataset.p));
   $("bPdf").onclick=e=>exportPdf(e.currentTarget);$("bXls").onclick=e=>exportXls(e.currentTarget);
 }
 
@@ -748,6 +776,246 @@ $("pShare").addEventListener("click",async()=>{
   else{saveBlob(pname(),b);toast("ഷെയർ ലഭ്യമല്ല, പോസ്റ്റർ ഡൗൺലോഡ് ചെയ്തു")}
 });
 let warned=false;function confirmNoPhoto(){if(warned)return true;warned=true;toast("ഫോട്ടോ ചേർത്തിട്ടില്ല. ഫോട്ടോ ഇല്ലാതെ ഡൗൺലോഡ് ചെയ്യാൻ വീണ്ടും അമർത്തുക.");return false}
+
+/* ================= invitation letter -> WhatsApp ================= */
+const IW=1080,ic=$("ic"),ig=ic.getContext("2d");
+const ARF='Amiri,"Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif';
+/* event details shown on the letter. time is optional, e.g. "4.30 PM" */
+const EVT={d:"20",m:"ഡിസംബർ 2026",wd:"ഞായർ",place:"അരീക്കോട്",time:""};
+const AMF='"Anek Malayalam",Manjari,"Noto Sans Malayalam",sans-serif';
+const INK="#1d1250",PUR="#4a2a9a",MUT="#6b6890",MAROON="#8a1c1c";
+const WAI='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7z"/><path d="M9 9.5c.3 2.2 2.3 4.2 5 5l1.2-1.3-1.8-1-.8.7c-.8-.4-1.6-1.2-2-2l.7-.8-1-1.8z" fill="currentColor" stroke="none"/></svg>';
+const CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>';
+
+/* ---- remembered state (shared / edited Malayalam names) ---- */
+const LSget=(k)=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+const SHARED=LSget("katfShared"),MLNAME=LSget("katfMl");
+const LSput=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const curList=()=>filt?rows.filter(r=>r.sub===filt):rows;
+
+/* ---- English -> Malayalam name ---- */
+const LET={A:"എ",B:"ബി",C:"സി",D:"ഡി",E:"ഇ",F:"എഫ്",G:"ജി",H:"എച്ച്",I:"ഐ",J:"ജെ",K:"കെ",L:"എൽ",M:"എം",N:"എൻ",O:"ഒ",P:"പി",Q:"ക്യു",R:"ആർ",S:"എസ്",T:"ടി",U:"യു",V:"വി",W:"ഡബ്ല്യു",X:"എക്സ്",Y:"വൈ",Z:"സെഡ്"};
+const DICT={ABDUL:"അബ്ദുൽ",ABDU:"അബ്ദു",ABDUR:"അബ്ദുർ",ABDURAHMAN:"അബ്ദുറഹ്മാൻ",ABDURAHIMAN:"അബ്ദുറഹ്മാൻ",ABDULLA:"അബ്ദുല്ല",ABDULLAH:"അബ്ദുല്ല",ABDULKHADER:"അബ്ദുൽഖാദർ",ABDULKADER:"അബ്ദുൽഖാദർ",ABDULRAHMAN:"അബ്ദുറഹ്മാൻ",ABDUNASAR:"അബ്ദുനാസർ",ABDULLATHEEF:"അബ്ദുല്ലത്തീഫ്",ABDULLATEEF:"അബ്ദുല്ലത്തീഫ്",ABDULMAJEED:"അബ്ദുൽമജീദ്",ABDULSALAM:"അബ്ദുസ്സലാം",ABDUSSALAM:"അബ്ദുസ്സലാം",ABDULNASAR:"അബ്ദുനാസർ",ABDULJALEEL:"അബ്ദുൽജലീൽ",ABDULAZEEZ:"അബ്ദുൽഅസീസ്",ABDULHAKEEM:"അബ്ദുൽഹകീം",
+MUHAMMAD:"മുഹമ്മദ്",MUHAMMED:"മുഹമ്മദ്",MOHAMMED:"മുഹമ്മദ്",MOHAMMAD:"മുഹമ്മദ്",MOHAMED:"മുഹമ്മദ്",MUHAMED:"മുഹമ്മദ്",MOHD:"മുഹമ്മദ്",MUHD:"മുഹമ്മദ്",
+AHAMMED:"അഹമ്മദ്",AHMED:"അഹമ്മദ്",AHAMED:"അഹമ്മദ്",AHMAD:"അഹമ്മദ്",ALI:"അലി",ALAVI:"അലവി",HAMEED:"ഹമീദ്",HAMID:"ഹമീദ്",HAMEEDALI:"ഹമീദലി",HAMZA:"ഹംസ",HUSSAIN:"ഹുസൈൻ",HUSAIN:"ഹുസൈൻ",HASSAN:"ഹസൻ",HASAN:"ഹസൻ",
+IBRAHIM:"ഇബ്രാഹിം",ISMAIL:"ഇസ്മായിൽ",USMAN:"ഉസ്മാൻ",UTHMAN:"ഉസ്മാൻ",UMAR:"ഉമർ",UMMER:"ഉമ്മർ",ABOOBACKER:"അബൂബക്കർ",ABUBACKER:"അബൂബക്കർ",ABUBAKER:"അബൂബക്കർ",ABOOBACKAR:"അബൂബക്കർ",
+KUNHI:"കുഞ്ഞി",KUNJI:"കുഞ്ഞി",KUTTY:"കുട്ടി",KUTTI:"കുട്ടി",MASTER:"മാസ്റ്റർ",NASAR:"നാസർ",NASER:"നാസർ",NAZAR:"നാസർ",NASIR:"നാസിർ",RASHEED:"റഷീദ്",RASHID:"റാഷിദ്",BASHEER:"ബഷീർ",BASHIR:"ബഷീർ",SHAFI:"ഷാഫി",SHAREEF:"ശരീഫ്",SHERIF:"ശരീഫ്",
+FAZAL:"ഫസൽ",FASAL:"ഫസൽ",FAZIL:"ഫാസിൽ",SALIM:"സലിം",SALEEM:"സലിം",SAIDALAVI:"സൈതലവി",SAIDALI:"സൈതലി",MUSTAFA:"മുസ്തഫ",YUSUF:"യൂസുഫ്",YOUSUF:"യൂസുഫ്",YOOSUF:"യൂസുഫ്",JAFAR:"ജഅ്ഫർ",NOUSHAD:"നൗഷാദ്",NAUSHAD:"നൗഷാദ്",
+SHAMSUDHEEN:"ശംസുദ്ദീൻ",SHIHAB:"ശിഹാബ്",SHIHABUDHEEN:"ശിഹാബുദ്ദീൻ",SIDHEEQ:"സിദ്ദീഖ്",SIDDIQUE:"സിദ്ദീഖ്",KHADER:"ഖാദർ",KADER:"ഖാദർ",MAJEED:"മജീദ്",LATHEEF:"ലത്തീഫ്",LATEEF:"ലത്തീഫ്",RAHMAN:"റഹ്മാൻ",
+SAKARIYA:"സകരിയ്യ",ZAKARIYA:"സകരിയ്യ",ANWAR:"അൻവർ",ANVAR:"അൻവർ",SULAIMAN:"സുലൈമാൻ",AYYOOB:"അയ്യൂബ്",MUJEEB:"മുജീബ്",MUNEER:"മുനീർ",NAJEEB:"നജീബ്",HAKEEM:"ഹകീം",HARIS:"ഹാരിസ്",SAMAD:"സമദ്",SHUKKUR:"ശുക്കൂർ",SIRAJ:"സിറാജ്",JALEEL:"ജലീൽ",MOIDEEN:"മൊയ്തീൻ",MOIDU:"മൊയ്തു",MOIDEENKUTTY:"മൊയ്തീൻകുട്ടി"};
+const VK=["aa","ee","ii","oo","uu","ai","au","ou","oa","ea","a","i","u","e","o"];
+const VS={aa:"ാ",ee:"ീ",ii:"ീ",oo:"ൂ",uu:"ൂ",ai:"ൈ",au:"ൗ",ou:"ൗ",oa:"ോ",ea:"ീ",a:"",i:"ി",u:"ു",e:"െ",o:"ൊ"};
+const VI={aa:"ആ",ee:"ഈ",ii:"ഈ",oo:"ഊ",uu:"ഊ",ai:"ഐ",au:"ഔ",ou:"ഔ",oa:"ഓ",ea:"ഈ",a:"അ",i:"ഇ",u:"ഉ",e:"എ",o:"ഒ"};
+const CM={tt:"ട്ട",kh:"ഖ",gh:"ഘ",ch:"ച",jh:"ഝ",th:"ത",dh:"ദ",ph:"ഫ",bh:"ഭ",sh:"ഷ",zh:"ഴ",ng:"ങ്ങ",nj:"ഞ",k:"ക",g:"ഗ",c:"ക",j:"ജ",t:"ത",d:"ദ",n:"ന",p:"പ",b:"ബ",m:"മ",y:"യ",r:"ര",l:"ല",v:"വ",w:"വ",s:"സ",h:"ഹ",f:"ഫ",z:"സ",q:"ഖ",x:"ക്സ"};
+const CK=Object.keys(CM).sort((a,b)=>b.length-a.length);
+function mlRule(word,noEnd){
+  const w=word.toLowerCase().replace(/[^a-z]/g,"").replace(/que$/,"kh");let o="",i=0,pc=false,last="";
+  while(i<w.length){
+    const v=VK.find(k=>w.startsWith(k,i));
+    if(v){o+=pc?VS[v]:VI[v];pc=false;i+=v.length;continue}
+    const c=CK.find(k=>w.startsWith(k,i));
+    if(!c){i++;continue}
+    i+=c.length;
+    if(c==="y"&&i>=w.length&&pc){o+="ി";pc=false;continue}
+    o+=(pc?"്":"")+CM[c];pc=true;last=c;
+  }
+  if(pc&&!noEnd){const f={n:"ൻ",l:"ൽ",r:"ർ",m:"ം"}[last];o=f?o.slice(0,-1)+f:o+"്"}
+  return o;
+}
+const WCACHE={};
+async function gTrans(w){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),2500);
+  try{
+    const r=await fetch("https://inputtools.google.com/request?text="+encodeURIComponent(w.toLowerCase())+"&itc=ml-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&app=katf",{signal:ctl.signal});
+    const d=await r.json(),m=d&&d[0]==="SUCCESS"&&d[1][0][1][0];
+    return /[\u0D00-\u0D7F]/.test(m||"")?m:null;
+  }catch(e){return null}finally{clearTimeout(t)}
+}
+async function mlWord(w){
+  if(DICT[w])return DICT[w];
+  const sf=w.match(/^(.{2,}?)(UDH?EEN|UDDEEN|UDDIN|UDHIN)$/);
+  if(sf)return mlRule(sf[1],true)+"ുദ്ദീൻ";
+  if(WCACHE[w])return WCACHE[w];
+  return WCACHE[w]=(await gTrans(w))||mlRule(w);
+}
+async function mlName(en){
+  const toks=[];let ini="";
+  const flush=()=>{if(ini){toks.push([...ini].map(c=>LET[c]||c).join(".")+".");ini=""}};
+  for(const w of en.toUpperCase().replace(/[^A-Z]+/g," ").split(" ").filter(Boolean)){
+    if(w.length===1||(w.length<=3&&!/[AEIOU]/.test(w)))ini+=w;
+    else{flush();toks.push(w)}
+  }
+  flush();
+  const out=await Promise.all(toks.map(t=>/[\u0D00-\u0D7F]/.test(t)?t:mlWord(t)));
+  return out.join(" ");
+}
+
+/* ---- drawing ---- */
+const irr=(x,y,w,h,r)=>{ig.beginPath();ig.moveTo(x+r,y);ig.arcTo(x+w,y,x+w,y+h,r);ig.arcTo(x+w,y+h,x,y+h,r);ig.arcTo(x,y+h,x,y,r);ig.arcTo(x,y,x+w,y,r);ig.closePath()};
+const iglow=(x,y,r,c)=>{const q=ig.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,"rgba(0,0,0,0)");ig.fillStyle=q;ig.fillRect(x-r,y-r,r*2,r*2)};
+function sparkle(x,y,s,a){ig.save();ig.globalAlpha=a;ig.fillStyle="#fff";ig.shadowColor="#fff";ig.shadowBlur=10;ig.translate(x,y);ig.beginPath();ig.moveTo(0,-s);ig.quadraticCurveTo(0,0,s,0);ig.quadraticCurveTo(0,0,0,s);ig.quadraticCurveTo(0,0,-s,0);ig.quadraticCurveTo(0,0,0,-s);ig.fill();ig.restore()}
+function paperC(H){
+  const c=document.createElement("canvas");c.width=IW;c.height=H;const p=c.getContext("2d"),L=46,T=46,R=IW-46,B=H-46;
+  const q=p.createLinearGradient(0,T,0,B);q.addColorStop(0,"#fffdf7");q.addColorStop(1,"#f6ecd8");p.fillStyle=q;p.fillRect(L,T,R-L,B-T);
+  p.globalCompositeOperation="destination-out";
+  const n=Math.round((R-L)/40),sx=(R-L)/n;for(let i=0;i<=n;i++)for(const y of[T,B]){p.beginPath();p.arc(L+i*sx,y,11,0,7);p.fill()}
+  const m=Math.round((B-T)/40),sy=(B-T)/m;for(let i=0;i<=m;i++)for(const xx of[L,R]){p.beginPath();p.arc(xx,T+i*sy,11,0,7);p.fill()}
+  return c;
+}
+const partFont=(p,b,size)=>p==="KATF"?`900 ${Math.round(size*.96)}px ${COF}`:`${b?700:400} ${size}px ${AMF}`;
+function wrapRich(segs,size,maxW){
+  const words=[];
+  segs.forEach(([t,b])=>t.split(" ").filter(Boolean).forEach(w=>words.push({w,b,parts:w.split(/(KATF)/).filter(Boolean)})));
+  ig.font=partFont("",0,size);const sp=ig.measureText(" ").width,lines=[];let cur=[],cw=0;
+  for(const o of words){o.m=o.parts.reduce((a,p)=>{ig.font=partFont(p,o.b,size);return a+ig.measureText(p).width},0);
+    if(cur.length&&cw+sp+o.m>maxW){lines.push(cur);cur=[];cw=0}
+    cw+=(cur.length?sp:0)+o.m;cur.push(o)}
+  if(cur.length)lines.push(cur);
+  return{lines,sp,size};
+}
+function drawRich(L,x0,y,lh){L.lines.forEach((ln,i)=>{let x=x0;ln.forEach(o=>{o.parts.forEach(p=>{ig.font=partFont(p,o.b,L.size);ig.fillStyle=p==="KATF"?"#d1281c":o.b?INK:"#2c2656";ig.fillText(p,x,y+i*lh);x+=ig.measureText(p).width});x+=L.sp})})}
+function fitCenter(t,font,size,min,maxW,cx,y){let s=size;ig.font=font.replace("$",s);while(ig.measureText(t).width>maxW&&s>min){s--;ig.font=font.replace("$",s)}ig.fillText(t,cx,y)}
+
+function drawInvite(nm){
+  const x=ig,BX=110,BW=860,LH=48;
+  nm=nm||"താങ്കൾ";
+  /* layout pass */
+  const p1=wrapRich([["കേരള അറബിക് ടീച്ചേഴ്സ് ഫെഡറേഷൻ (KATF) മലപ്പുറം റവന്യൂ ജില്ലാ കമ്മിറ്റി സംഘടിപ്പിക്കുന്ന ",0],["ജില്ലാ സമ്മേളനത്തിലേക്ക്",1],[" താങ്കളെ സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.",0]],32,BW);
+  const p2=wrapRich([["പുതുയുഗം, പുത്തൻ പ്രതീക്ഷകൾ എന്ന സന്ദേശവുമായി നടക്കുന്ന ഈ സമ്മേളനം താങ്കൾക്ക് വേറിട്ട അനുഭവമായിരിക്കും. താങ്കളുടെ സാന്നിധ്യം ഞങ്ങൾക്ക് ഏറെ സന്തോഷകരമാണ്.",0]],32,BW);
+  const y1=1076,y1e=y1+(p1.lines.length-1)*LH,y2=y1e+62,y2e=y2+(p2.lines.length-1)*LH;
+  const boxT=y2e+38,boxB=boxT+96,ySn=boxB+62,yNm=ySn+60,yRl=yNm+40,yFt=yRl+70,H=Math.max(1560,yFt+92);
+  ic.width=IW;ic.height=H;
+  /* backdrop */
+  let q=x.createLinearGradient(0,0,IW,H);q.addColorStop(0,"#0b1660");q.addColorStop(.55,"#120b4a");q.addColorStop(1,"#2b0b52");x.fillStyle=q;x.fillRect(0,0,IW,H);
+  iglow(120,200,520,"rgba(40,90,255,.45)");iglow(1000,H*.5,520,"rgba(139,61,255,.4)");iglow(200,H-100,520,"rgba(255,45,154,.3)");
+  /* paper */
+  x.save();x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=44;x.shadowOffsetY=16;x.drawImage(paperC(H),0,0);x.restore();
+  x.save();x.strokeStyle="rgba(201,150,38,.5)";x.lineWidth=2;irr(64,64,IW-128,H-128,26);x.stroke();x.restore();
+  /* header panel */
+  const PX=84,PY=84,PW2=912,PH=356;
+  x.save();irr(PX,PY,PW2,PH,36);x.clip();
+  q=x.createLinearGradient(0,PY,0,PY+PH);q.addColorStop(0,"#17287f");q.addColorStop(.55,"#0a1350");q.addColorStop(1,"#050a26");x.fillStyle=q;x.fillRect(PX,PY,PW2,PH);
+  iglow(190,170,380,"rgba(40,71,232,.7)");iglow(900,300,360,"rgba(139,61,255,.55)");iglow(520,PY+PH,380,"rgba(255,45,154,.42)");iglow(560,100,260,"rgba(63,208,255,.22)");
+  x.save();x.globalAlpha=.06;x.fillStyle="#fff";for(let i=-2;i<8;i++){x.beginPath();const bx=PX+i*190;x.moveTo(bx,PY);x.lineTo(bx+60,PY);x.lineTo(bx-340,PY+PH);x.lineTo(bx-400,PY+PH);x.fill()}x.restore();
+  const R=(s=>()=>(s=(s*9301+49297)%233280)/233280)(11);
+  x.fillStyle="#fff";for(let i=0;i<60;i++){const sx=PX+R()*PW2,sy=PY+R()*PH,r=R()*1.7+.4;x.globalAlpha=.25+R()*.6;x.beginPath();x.arc(sx,sy,r,0,7);x.fill()}x.globalAlpha=1;
+  [[150,150,12,.9],[930,130,16,.95],[870,230,9,.7],[210,300,9,.7],[960,380,12,.8],[130,420,14,.85]].forEach(a=>sparkle(...a));
+  x.restore();
+  x.save();x.strokeStyle="rgba(255,200,61,.55)";x.lineWidth=2;irr(PX+12,PY+12,PW2-24,PH-24,28);x.stroke();x.restore();
+  /* emblem + KATF */
+  x.save();x.font=`900 118px ${COF}`;const kw=x.measureText("KATF").width;x.restore();
+  const er=60,gap=34,gx=540-(er*2+gap+kw)/2,ecx=gx+er,ecy=190;
+  x.save();x.shadowColor="rgba(63,208,255,.7)";x.shadowBlur=34;q=x.createLinearGradient(ecx-er,ecy-er,ecx+er,ecy+er);q.addColorStop(0,"#ffd75e");q.addColorStop(.5,"#ff2d9a");q.addColorStop(1,"#3fd0ff");x.fillStyle=q;x.beginPath();x.arc(ecx,ecy,er+8,0,7);x.fill();x.restore();
+  x.save();x.beginPath();x.arc(ecx,ecy,er,0,7);x.clip();if(embI.complete&&embI.naturalWidth)x.drawImage(embI,ecx-er,ecy-er,er*2,er*2);else{x.fillStyle="#fff";x.fill()}x.restore();
+  x.save();x.textAlign="left";x.font=`900 118px ${COF}`;x.lineJoin="round";
+  x.shadowColor="rgba(255,60,40,.7)";x.shadowBlur=30;q=x.createLinearGradient(0,ecy-70,0,ecy+50);q.addColorStop(0,"#ffe27a");q.addColorStop(.45,"#ff6a3d");q.addColorStop(1,"#ff2a1f");x.fillStyle=q;x.fillText("KATF",gx+er*2+gap,ecy+42);x.restore();
+  /* tagline pill */
+  x.save();x.textAlign="center";x.font=`700 29px ${AMF}`;const tw=x.measureText("പുതുയുഗം പുത്തൻ പ്രതീക്ഷകൾ").width+80,ty=298;
+  q=x.createLinearGradient(540-tw/2,0,540+tw/2,0);q.addColorStop(0,"#d10f12");q.addColorStop(1,"#ff3d2a");x.shadowColor="rgba(255,42,31,.6)";x.shadowBlur=24;irr(540-tw/2,ty-26,tw,52,26);x.fillStyle=q;x.fill();x.shadowBlur=0;x.lineWidth=2;x.strokeStyle="rgba(255,215,94,.9)";x.stroke();
+  x.fillStyle="#fff";x.fillText("പുതുയുഗം പുത്തൻ പ്രതീക്ഷകൾ",540,ty+10);x.restore();
+  /* district + conference (same style as the registration page) */
+  x.save();x.textAlign="center";x.fillStyle="#fff";x.shadowColor="rgba(63,208,255,.7)";x.shadowBlur=22;fitCenter("മലപ്പുറം റവന്യൂ ജില്ലാ",`700 $px ${AMF}`,56,30,820,540,396);x.restore();
+  /* "സമ്മേളനം": heavy deep-purple lettering like the original notice, on the paper under the navy panel */
+  x.save();x.textAlign="center";x.fillStyle="#43267f";x.shadowColor="rgba(67,38,127,.25)";x.shadowBlur=10;x.shadowOffsetY=4;fitCenter("സമ്മേളനം",`800 $px ${AMF}`,160,80,780,540,596);x.restore();
+  /* date card straddling the header */
+  const DY=648,DH=112;
+  x.save();x.shadowColor="rgba(40,20,90,.4)";x.shadowBlur=28;x.shadowOffsetY=12;irr(130,DY,820,DH,30);x.fillStyle="#f6eddc";x.fill();x.restore();
+  x.save();x.lineWidth=2.5;x.strokeStyle="rgba(201,150,38,.7)";irr(130,DY,820,DH,30);x.stroke();
+  x.textAlign="left";x.font=`700 88px ${POP}`;q=x.createLinearGradient(0,DY+10,0,DY+100);q.addColorStop(0,"#f08c00");q.addColorStop(1,"#d9480f");x.fillStyle=q;x.fillText(EVT.d,168,DY+90);
+  x.fillStyle=INK;x.font=`700 34px ${AMF}`;x.fillText(EVT.m,318,DY+52);
+  x.fillStyle=MUT;x.font=`400 28px ${AMF}`;x.fillText(EVT.wd,318,DY+94);
+  if(EVT.time){const wd=x.measureText(EVT.wd+"  ").width;x.fillStyle="#d9480f";x.font=`700 28px ${POP}`;x.fillText(EVT.time,318+wd,DY+93)}
+  x.strokeStyle="rgba(201,150,38,.55)";x.lineWidth=2;x.beginPath();x.moveTo(612,DY+22);x.lineTo(612,DY+DH-22);x.stroke();
+  x.textAlign="center";x.fillStyle=INK;fitCenter(EVT.place,`700 $px ${AMF}`,58,30,300,782,DY+DH/2+20);
+  x.restore();
+  /* greeting */
+  x.textAlign="left";x.fillStyle=PUR;x.font=`400 34px ${AMF}`;x.fillText("പ്രിയ സുഹൃത്തേ,",BX,834);
+  x.save();x.font=`700 62px ${AMF}`;let ns=62;while(x.measureText(nm).width>BW&&ns>28){ns--;x.font=`700 ${ns}px ${AMF}`}
+  const nw=x.measureText(nm).width;q=x.createLinearGradient(BX,0,BX+nw,0);q.addColorStop(0,"#d9480f");q.addColorStop(1,"#f08c00");x.fillStyle=q;x.fillText(nm,BX,906);x.restore();
+  x.save();x.textAlign="center";x.fillStyle=MAROON;x.font=`700 46px ${ARF}`;x.fillText("السلام عليكم ورحمة الله",540,974);
+  x.fillStyle=MUT;x.font=`400 24px ${AMF}`;x.fillText("അസ്സലാമു അലൈക്കും വറഹ്മത്തുള്ളാഹി",540,1008);x.restore();
+  x.save();q=x.createLinearGradient(BX,0,BX+BW,0);q.addColorStop(0,"rgba(201,150,38,0)");q.addColorStop(.5,"rgba(201,150,38,.75)");q.addColorStop(1,"rgba(201,150,38,0)");x.fillStyle=q;x.fillRect(BX,1032,BW,2.5);x.restore();
+  /* body */
+  x.textAlign="left";drawRich(p1,BX,y1,LH);drawRich(p2,BX,y2,LH);
+  /* punctuality notice */
+  x.save();irr(BX,boxT,BW,96,24);q=x.createLinearGradient(0,boxT,0,boxB);q.addColorStop(0,"#fff4e6");q.addColorStop(1,"#ffe6cc");x.fillStyle=q;x.fill();x.lineWidth=2;x.strokeStyle="#f1b77a";x.stroke();
+  x.save();irr(BX,boxT,BW,96,24);x.clip();x.fillStyle="#e8451c";x.fillRect(BX,boxT,12,96);x.restore();
+  const cx=BX+76,cy=boxT+48;x.fillStyle="#e8451c";x.shadowColor="rgba(232,69,28,.5)";x.shadowBlur=14;x.beginPath();x.arc(cx,cy,32,0,7);x.fill();x.shadowBlur=0;
+  x.strokeStyle="#fff";x.lineWidth=4;x.lineCap="round";x.beginPath();x.arc(cx,cy,20,0,7);x.stroke();x.beginPath();x.moveTo(cx,cy-12);x.lineTo(cx,cy);x.lineTo(cx+9,cy+6);x.stroke();
+  x.textAlign="left";x.fillStyle="#c2410c";x.font=`700 25px ${AMF}`;x.fillText("പ്രധാന അറിയിപ്പ്",BX+134,boxT+38);
+  x.fillStyle=INK;x.font=`700 33px ${AMF}`;let fs=33;while(x.measureText("കൃത്യസമയത്ത് തന്നെ താങ്കൾ എത്തിച്ചേരണം").width>BW-170&&fs>20){fs--;x.font=`700 ${fs}px ${AMF}`}x.fillText("കൃത്യസമയത്ത് തന്നെ താങ്കൾ എത്തിച്ചേരണം",BX+134,boxT+78);
+  x.restore();
+  /* sign-off */
+  x.textAlign="center";x.fillStyle=PUR;x.font=`400 34px ${AMF}`;x.fillText("സ്നേഹപൂർവ്വം,",540,ySn);
+  x.textAlign="left";x.fillStyle=INK;x.font=`700 42px ${AMF}`;x.fillText("MP ഫസൽ",BX,yNm);
+  x.fillStyle=MAROON;x.font=`700 27px ${AMF}`;x.fillText("ജനറൽ സെക്രട്ടറി",BX,yRl);
+  x.textAlign="right";x.fillStyle=INK;x.font=`700 42px ${AMF}`;x.fillText("NT ഹമീദലി",BX+BW,yNm);
+  x.fillStyle=MAROON;x.font=`700 27px ${AMF}`;x.fillText("പ്രസിഡന്റ്",BX+BW,yRl);
+  /* footer */
+  x.textAlign="left";x.font=`900 28px ${COF}`;const f1=x.measureText("KATF ").width;x.font=`700 24px ${AMF}`;const rest="മലപ്പുറം റവന്യൂ ജില്ലാ കമ്മിറ്റി",fx=540-(f1+x.measureText(rest).width)/2;
+  x.fillStyle="#d1281c";x.font=`900 28px ${COF}`;x.fillText("KATF",fx,yFt);x.fillStyle=MUT;x.font=`700 24px ${AMF}`;x.fillText(rest,fx+f1,yFt);x.textAlign="center";
+  x.fillStyle="#c99626";[-1,1].forEach(s=>{x.beginPath();x.arc(540+s*250,yFt-8,4,0,7);x.fill()});
+}
+
+/* ---- invite dialog ---- */
+const iv=$("iv");let IV={list:[],i:0,tok:0};
+let ivFontP=null;
+function ivFonts(){return ivFontP||(ivFontP=Promise.all([["700 40px \"Anek Malayalam\"","മലയാളം KATF"],["800 40px \"Anek Malayalam\"","മലയാളം"],["400 30px \"Anek Malayalam\"","മലയാളം KATF"],["900 80px Fraunces","KATF"],["700 60px Poppins","20"],["700 40px Amiri","السلام"]].map(([f,t])=>document.fonts.load(f,t).catch(()=>{}))).then(()=>embI.decode?embI.decode().catch(()=>{}):0))}
+const redraw=()=>{drawInvite($("ivName").value.trim());ivFonts().then(()=>drawInvite($("ivName").value.trim()))};
+function ivStatus(){
+  const r=IV.list[IV.i];$("ivSt").innerHTML=SHARED[r.phone]?`<span class="shd">${CHK}Shared</span>`:"";
+}
+function openInvite(phone){
+  IV.list=curList().slice();IV.i=IV.list.findIndex(r=>r.phone===phone);if(IV.i<0)return;
+  iv.hidden=false;showInvite();
+}
+async function showInvite(){
+  const r=IV.list[IV.i],tok=++IV.tok;
+  $("ivWho").innerHTML=`<b>${esc(r.name)}</b>${esc(r.school)}<br>${esc(r.sub)} · ${esc(r.phone)}`;
+  ivStatus();iv.scrollTop=0;
+  const inp=$("ivName");
+  if(MLNAME[r.phone]){inp.value=MLNAME[r.phone];$("ivHint").textContent="സേവ് ചെയ്ത പേര്. ആവശ്യമെങ്കിൽ തിരുത്താം.";redraw();return}
+  inp.value="";inp.disabled=true;$("ivHint").textContent="പേര് മലയാളത്തിലാക്കുന്നു…";redraw();
+  const m=await mlName(r.name);
+  if(tok!==IV.tok)return;
+  inp.disabled=false;inp.value=m;$("ivHint").textContent="സ്വയം മലയാളത്തിലാക്കിയതാണ്. തെറ്റുണ്ടെങ്കിൽ തിരുത്തുക, ക്ഷണക്കത്തിൽ അപ്പോൾ തന്നെ മാറും.";redraw();
+}
+$("ivName").addEventListener("input",redraw);
+$("ivX").addEventListener("click",()=>{iv.hidden=true;IV.tok++});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!iv.hidden&&$("cov").hidden){iv.hidden=true;IV.tok++;e.stopImmediatePropagation()}},true);
+const ivBlob=()=>new Promise(ok=>{drawInvite($("ivName").value.trim());ic.toBlob(ok,"image/png")});
+const ivFile=r=>`KATF_Invitation_${r.name.replace(/[^A-Z0-9]+/g,"_")}.png`;
+function markShared(phone){
+  SHARED[phone]=Date.now();LSput("katfShared",SHARED);
+  document.querySelectorAll(".wab").forEach(b=>{if(b.dataset.p===phone){b.classList.add("done");b.innerHTML=CHK+"Shared"}});
+  ivStatus();
+}
+$("ivWa").addEventListener("click",async()=>{
+  const r=IV.list[IV.i],nameMl=$("ivName").value.trim();
+  if(!nameMl){toast("മലയാളത്തിൽ പേര് നൽകുക");return}
+  MLNAME[r.phone]=nameMl;LSput("katfMl",MLNAME);
+  const b=$("ivWa");b.disabled=true;
+  const w=window.open("about:blank","_blank");           /* opened inside the click so it is not blocked */
+  const blobP=ivBlob();let copied=false;
+  try{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({"image/png":blobP})]);copied=true}}catch(e){}
+  const blob=await blobP;
+  if(!copied)saveBlob(ivFile(r),blob);
+  const msg=`അസ്സലാമു അലൈക്കും വറഹ്മത്തുള്ളാഹി, ${nameMl}.\nKATF മലപ്പുറം റവന്യൂ ജില്ലാ സമ്മേളനത്തിലേക്ക് താങ്കളെ സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.\n\n📅 ${EVT.m.replace(" 2026","")} ${EVT.d}, 2026 (${EVT.wd})${EVT.time?" "+EVT.time:""}\n📍 ${EVT.place}\n⏰ കൃത്യസമയത്ത് തന്നെ താങ്കൾ എത്തിച്ചേരണം.\n\n— KATF മലപ്പുറം റവന്യൂ ജില്ലാ കമ്മിറ്റി`;
+  const url=`https://wa.me/91${r.phone}?text=${encodeURIComponent(msg)}`;
+  if(w&&!w.closed)w.location.href=url;
+  else{const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+  markShared(r.phone);
+  toast(copied?"ക്ഷണക്കത്തിന്റെ ചിത്രം കോപ്പി ചെയ്തു. WhatsApp ചാറ്റിൽ Paste ചെയ്ത് അയക്കുക":"ക്ഷണക്കത്തിന്റെ ചിത്രം ഡൗൺലോഡ് ചെയ്തു. WhatsApp ചാറ്റിൽ അറ്റാച്ച് ചെയ്ത് അയക്കുക");
+  b.disabled=false;
+});
+$("ivDl").addEventListener("click",async()=>{const r=IV.list[IV.i];saveBlob(ivFile(r),await ivBlob())});
+$("ivNext").addEventListener("click",()=>{
+  let j=IV.list.findIndex((r,k)=>k>IV.i&&!SHARED[r.phone]);if(j<0)j=IV.i+1;
+  if(j>=IV.list.length){toast("പട്ടികയിലെ അവസാനത്തെ ആളാണ്");return}
+  IV.i=j;showInvite();
+});
+
+const waCell=r=>SHARED[r.phone]?`<button class="wab done" data-p="${esc(r.phone)}" title="വീണ്ടും അയക്കാൻ അമർത്തുക">${CHK}Shared</button>`:`<button class="wab" data-p="${esc(r.phone)}">${WAI}WhatsApp</button>`;
 }
 
 </script>
