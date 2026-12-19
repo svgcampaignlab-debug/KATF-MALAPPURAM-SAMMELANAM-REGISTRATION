@@ -384,7 +384,7 @@ td.pn{font-family:Poppins,sans-serif;font-size:14px;white-space:nowrap}
       <button class="pbtn wa" id="ivWa" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7z"/><path d="M9 9.5c.3 2.2 2.3 4.2 5 5l1.2-1.3-1.8-1-.8.7c-.8-.4-1.6-1.2-2-2l.7-.8-1-1.8z" fill="currentColor" stroke="none"/></svg>WhatsApp-ലേക്ക് ഷെയർ ചെയ്യുക</button>
       <div class="ivst" id="ivSt"></div>
       <div class="row2"><button class="pbtn line" id="ivDl" type="button">ചിത്രം ഡൗൺലോഡ്</button><button class="pbtn line" id="ivNext" type="button">അടുത്തയാൾ →</button></div>
-      <p class="hint">ബട്ടൺ അമർത്തിയാൽ രജിസ്റ്റർ ചെയ്ത നമ്പറിന്റെ WhatsApp ചാറ്റ് സന്ദേശത്തോടെ തുറക്കും. ക്ഷണക്കത്തിന്റെ ചിത്രം കോപ്പി ആകും; ചാറ്റിൽ Paste ചെയ്ത് അയച്ചാൽ മതി. ചിത്രം ഫോണിൽ സേവ് ചെയ്യണമെങ്കിൽ മാത്രം 'ചിത്രം ഡൗൺലോഡ്' അമർത്തുക.</p>
+      <p class="hint">ബട്ടൺ അമർത്തിയാൽ ക്ഷണക്കത്തിന്റെ ചിത്രം ഷെയർ ഷീറ്റിൽ തുറക്കും. അതിൽ WhatsApp തിരഞ്ഞെടുത്ത് മുകളിൽ കാണുന്ന ആളെ (നമ്പർ) തിരഞ്ഞെടുത്ത് അയക്കുക. ചിത്രം ഫോണിൽ സേവ് ചെയ്യണമെങ്കിൽ മാത്രം 'ചിത്രം ഡൗൺലോഡ്' അമർത്തുക.</p>
     </div>
   </div>
 </div>
@@ -990,19 +990,26 @@ function markShared(phone){
   document.querySelectorAll(".wab").forEach(b=>{if(b.dataset.p===phone){b.classList.add("done");b.innerHTML=CHK+"Shared"}});
   ivStatus();
 }
-$("ivWa").addEventListener("click",()=>{
+$("ivWa").addEventListener("click",async()=>{
   const r=IV.list[IV.i],nameMl=$("ivName").value.trim();
   if(!nameMl){toast("മലയാളത്തിൽ പേര് നൽകുക");return}
   MLNAME[r.phone]=nameMl;LSput("katfMl",MLNAME);
-  /* image -> clipboard only (never a download); started synchronously inside the click */
-  let copying=false;
-  try{if(navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({"image/png":ivBlob()})]).then(()=>toast("ക്ഷണക്കത്തിന്റെ ചിത്രം കോപ്പി ചെയ്തു. WhatsApp ചാറ്റിൽ Paste ചെയ്ത് അയക്കുക"),()=>{});copying=true}}catch(e){}
-  const msg=`അസ്സലാമു അലൈക്കും വറഹ്മത്തുള്ളാഹി, ${nameMl}.\nKATF മലപ്പുറം റവന്യൂ ജില്ലാ സമ്മേളനത്തിലേക്ക് താങ്കളെ സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.\n\n📅 ${EVT.m.replace(" 2026","")} ${EVT.d}, 2026 (${EVT.wd})${EVT.time?" "+EVT.time:""}\n📍 ${EVT.place}\n\n⏰ *പ്രധാന അറിയിപ്പ്*\nകൃത്യസമയത്ത് തന്നെ താങ്കൾ എത്തിച്ചേരണം. രാവിലെ 9 മണിക്ക് തന്നെ പ്രകടനം ആരംഭിക്കുന്നതാണ്. അതിനാൽ ആ കൃത്യ സമയത്ത് തന്നെ എത്തിച്ചേരണമെന്ന് അഭ്യർത്ഥിക്കുന്നു.\n\n— KATF മലപ്പുറം റവന്യൂ ജില്ലാ കമ്മിറ്റി`;
-  const url=`https://wa.me/91${r.phone}?text=${encodeURIComponent(msg)}`;
-  /* go straight to the WhatsApp chat: no blank tab, no download */
-  const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
-  markShared(r.phone);
-  if(!copying)toast("WhatsApp തുറക്കുന്നു. ക്ഷണക്കത്തിന്റെ ചിത്രം വേണമെങ്കിൽ താഴെയുള്ള 'ചിത്രം ഡൗൺലോഡ്' അമർത്തുക");
+  const b=$("ivWa");b.disabled=true;
+  try{
+    const blob=await ivBlob(),file=new File([blob],ivFile(r).replace(/\.png$/,".png"),{type:"image/png"});
+    /* share the invitation IMAGE only (no text, no download) */
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file]});markShared(r.phone);toast("ക്ഷണക്കത്ത് ഷെയർ ചെയ്തു")}
+      catch(e){if(e&&e.name!=="AbortError")toast("ഷെയർ ചെയ്യാൻ കഴിഞ്ഞില്ല")}
+    }else{
+      /* browser cannot share files: copy image, open that number's chat with no text, then Paste */
+      let copied=false;
+      try{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);copied=true}}catch(e){}
+      const a=document.createElement("a");a.href=`https://wa.me/91${r.phone}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+      markShared(r.phone);
+      toast(copied?"ക്ഷണക്കത്ത് കോപ്പി ചെയ്തു. WhatsApp ചാറ്റിൽ Paste ചെയ്ത് അയക്കുക":"ഈ ബ്രൗസറിൽ ഷെയർ ലഭ്യമല്ല. 'ചിത്രം ഡൗൺലോഡ്' അമർത്തി അറ്റാച്ച് ചെയ്യുക");
+    }
+  }finally{b.disabled=false}
 });
 $("ivDl").addEventListener("click",async()=>{const r=IV.list[IV.i];saveBlob(ivFile(r),await ivBlob())});
 $("ivNext").addEventListener("click",()=>{
